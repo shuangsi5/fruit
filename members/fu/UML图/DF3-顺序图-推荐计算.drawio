@@ -1,0 +1,204 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" modified="2026-11-28T00:00:00.000Z" agent="Claude" version="21.6.5" type="device">
+  <diagram id="DF3-顺序图-推荐计算" name="DF3-顺序图-推荐计算">
+    <mxGraphModel dx="1422" dy="820" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1700" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="h_u" value="用户" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="40" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_fe" value="前端" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="220" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_comp" value="GuessYouLike 组件" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="400" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_ctrl" value="推荐控制器&#10;RecommendationController" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="580" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_svc" value="推荐服务&#10;RecommendationService" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="760" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_eng" value="推荐引擎&#10;HybridRecommendEngine" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="940" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_db" value="订单库&#10;orders/order_item" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_log" value="推荐日志&#10;recommendation_log" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1300" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="h_cache" value="结果缓存&#10;Redis/本地缓存" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#f5f5f5;strokeColor=#333333;fontStyle=1;" vertex="1" parent="1">
+          <mxGeometry x="1480" y="30" width="160" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="l1" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="76" as="sourcePoint"/>
+            <mxPoint x="120" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l2" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="76" as="sourcePoint"/>
+            <mxPoint x="300" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l3" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="76" as="sourcePoint"/>
+            <mxPoint x="480" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l4" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="76" as="sourcePoint"/>
+            <mxPoint x="660" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l5" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="76" as="sourcePoint"/>
+            <mxPoint x="840" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l6" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="76" as="sourcePoint"/>
+            <mxPoint x="1020" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l7" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="76" as="sourcePoint"/>
+            <mxPoint x="1200" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l8" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1380" y="76" as="sourcePoint"/>
+            <mxPoint x="1380" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l9" value="" style="dashed=1;endArrow=none;strokeColor=#999999;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1560" y="76" as="sourcePoint"/>
+            <mxPoint x="1560" y="940" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m1" value="1. 打开首页" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="120" y="120" as="sourcePoint"/>
+            <mxPoint x="300" y="120" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" value="2. 渲染「猜你喜欢」" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="165" as="sourcePoint"/>
+            <mxPoint x="480" y="165" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" value="3. GET /api/recommendations" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="210" as="sourcePoint"/>
+            <mxPoint x="660" y="210" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" value="4. getRecommendations(userId, limit)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="255" as="sourcePoint"/>
+            <mxPoint x="840" y="255" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" value="5. get(userId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="300" as="sourcePoint"/>
+            <mxPoint x="1560" y="300" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m6" value="6. [缓存命中] 推荐结果" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1560" y="345" as="sourcePoint"/>
+            <mxPoint x="840" y="345" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m7" value="7. [缓存未命中] recommend(userId)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="390" as="sourcePoint"/>
+            <mxPoint x="1020" y="390" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" value="8. 查询历史订单明细" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="435" as="sourcePoint"/>
+            <mxPoint x="1200" y="435" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" value="9. order_item 列表" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="480" as="sourcePoint"/>
+            <mxPoint x="1020" y="480" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" value="10. 频次统计/协同过滤/热销度加权" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;rounded=0;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1090" y="525"/>
+              <mxPoint x="1090" y="565"/>
+            </Array>
+            <mxPoint x="1020" y="525" as="sourcePoint"/>
+            <mxPoint x="1020" y="565" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" value="11. [冷启动] 查询近30天热销榜" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="610" as="sourcePoint"/>
+            <mxPoint x="1200" y="610" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" value="12. 热销商品 TopN" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1200" y="655" as="sourcePoint"/>
+            <mxPoint x="1020" y="655" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" value="13. 推荐结果 + 理由" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1020" y="700" as="sourcePoint"/>
+            <mxPoint x="840" y="700" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" value="14. 写入推荐日志" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="745" as="sourcePoint"/>
+            <mxPoint x="1380" y="745" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" value="15. set(userId, 结果, 30min)" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="840" y="790" as="sourcePoint"/>
+            <mxPoint x="1560" y="790" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m16" value="16. List&lt;RecommendItemVO&gt;" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="660" y="835" as="sourcePoint"/>
+            <mxPoint x="480" y="835" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m17" value="17. 推荐商品 + 理由标签" style="html=1;verticalAlign=bottom;endArrow=block;endFill=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="480" y="880" as="sourcePoint"/>
+            <mxPoint x="300" y="880" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m18" value="18. 展示「猜你喜欢」" style="html=1;verticalAlign=bottom;endArrow=open;endFill=0;dashed=1;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="300" y="920" as="sourcePoint"/>
+            <mxPoint x="120" y="920" as="targetPoint"/>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
