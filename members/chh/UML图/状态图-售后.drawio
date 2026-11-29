@@ -1,0 +1,119 @@
+<mxfile host="Electron" agent="WorkBuddy">
+  <diagram id="状态图-售后" name="状态图-售后">
+    <mxGraphModel dx="1170" dy="657" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="900" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="st_start" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D3D1C7;strokeColor=#5F5E5A;fontSize=11;" value="开始" vertex="1">
+          <mxGeometry height="40" width="80" x="410" y="30" as="geometry" />
+        </mxCell>
+        <mxCell id="st0" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="待审核&#xa;状态值 0" vertex="1">
+          <mxGeometry height="54" width="160" x="370" y="110" as="geometry" />
+        </mxCell>
+        <mxCell id="st1" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="审核通过&#xa;状态值 1" vertex="1">
+          <mxGeometry height="54" width="160" x="130" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="st2" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="处理中&#xa;状态值 2" vertex="1">
+          <mxGeometry height="54" width="160" x="130" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="st3" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="已完成&#xa;状态值 3" vertex="1">
+          <mxGeometry height="54" width="160" x="370" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="st_end" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#D3D1C7;strokeColor=#5F5E5A;fontSize=11;" value="结束" vertex="1">
+          <mxGeometry height="40" width="80" x="410" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="st4" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="已驳回&#xa;状态值 4" vertex="1">
+          <mxGeometry height="54" width="160" x="690" y="270" as="geometry" />
+        </mxCell>
+        <mxCell id="stp" parent="1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="平台介入&#xa;AR-03/04" vertex="1">
+          <mxGeometry height="54" width="160" x="690" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="n4" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=18;fillColor=#FAEEDA;strokeColor=#BA7517;fontSize=11;" value="平台介入是流程状态，非数据库持久化枚举；裁决结果写 audit_record 并同步用户与商家" vertex="1">
+          <mxGeometry height="60" width="620" x="300" y="800" as="geometry" />
+        </mxCell>
+        <mxCell id="lt2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="商家同意" vertex="1">
+          <mxGeometry height="22" width="110" x="250" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="lt3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="执行退款/退货" vertex="1">
+          <mxGeometry height="22" width="150" x="80" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="lt4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="退款完成" vertex="1">
+          <mxGeometry height="22" width="120" x="230" y="590" as="geometry" />
+        </mxCell>
+        <mxCell id="lt5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="商家拒绝" vertex="1">
+          <mxGeometry height="22" width="110" x="610" y="105" as="geometry" />
+        </mxCell>
+        <mxCell id="lt6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="48h超时/申诉" vertex="1">
+          <mxGeometry height="22" width="160" x="560" y="210" as="geometry" />
+        </mxCell>
+        <mxCell id="lt7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="用户申诉" vertex="1">
+          <mxGeometry height="22" width="100" x="760" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="lt8" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="裁决同意" vertex="1">
+          <mxGeometry height="22" width="110" x="400" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="lt9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="裁决拒绝" vertex="1">
+          <mxGeometry height="22" width="100" x="890" y="366" as="geometry" />
+        </mxCell>
+        <mxCell id="t1" edge="1" parent="1" source="st_start" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st0">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t2" edge="1" parent="1" source="st0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t3" edge="1" parent="1" source="st1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t4" edge="1" parent="1" source="st2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="617" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t5" edge="1" parent="1" source="st0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="770" y="137" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t6" edge="1" parent="1" source="st0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="stp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="600" y="150" />
+              <mxPoint x="600" y="360" />
+              <mxPoint x="770" y="360" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t7" edge="1" parent="1" source="st4" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="stp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="t8" edge="1" parent="1" source="stp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="420" y="470" />
+              <mxPoint x="420" y="297" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t9" edge="1" parent="1" source="stp" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="900" y="457" />
+              <mxPoint x="900" y="297" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="t10" edge="1" parent="1" source="st3" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="st_end">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

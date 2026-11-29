@@ -10,9 +10,13 @@ import com.fruittrade.domain.dto.AuditDTO;
 import com.fruittrade.domain.dto.ComplaintDTO;
 import com.fruittrade.domain.entity.AuditRecord;
 import com.fruittrade.domain.entity.Complaint;
+import com.fruittrade.domain.entity.Merchant;
+import com.fruittrade.domain.entity.SysUser;
 import com.fruittrade.domain.vo.ComplaintVO;
 import com.fruittrade.mapper.AuditRecordMapper;
 import com.fruittrade.mapper.ComplaintMapper;
+import com.fruittrade.mapper.MerchantMapper;
+import com.fruittrade.mapper.SysUserMapper;
 import com.fruittrade.service.ComplaintService;
 import com.fruittrade.service.NumberGen;
 import org.springframework.stereotype.Service;
@@ -22,6 +26,8 @@ import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
 /**
  * 投诉服务实现。
@@ -32,9 +38,16 @@ public class ComplaintServiceImpl implements ComplaintService {
     private final ComplaintMapper complaintMapper;
     private final AuditRecordMapper auditRecordMapper;
 
-    public ComplaintServiceImpl(ComplaintMapper complaintMapper, AuditRecordMapper auditRecordMapper) {
+    /** 投诉受理台需要展示投诉人账号与被诉商家名称 ~~~ */
+    private final SysUserMapper sysUserMapper;
+    private final MerchantMapper merchantMapper;
+
+    public ComplaintServiceImpl(ComplaintMapper complaintMapper, AuditRecordMapper auditRecordMapper,
+                                SysUserMapper sysUserMapper, MerchantMapper merchantMapper) { // ~~~
         this.complaintMapper = complaintMapper;
         this.auditRecordMapper = auditRecordMapper;
+        this.sysUserMapper = sysUserMapper; // ~~~
+        this.merchantMapper = merchantMapper; // ~~~
     }
 
     @Override
@@ -53,16 +66,24 @@ public class ComplaintServiceImpl implements ComplaintService {
         return c.getId();
     }
 
+    /**
+     * 投诉受理列表：状态 + 类型筛选，倒序，并回填投诉人/商家名称。 ~~~
+     */
     @Override
-    public PageResult<ComplaintVO> list(Integer status, Long pageNum, Long pageSize) {
+    public PageResult<ComplaintVO> list(Integer status, Integer type, Long pageNum, Long pageSize) {
         LambdaQueryWrapper<Complaint> q = new LambdaQueryWrapper<Complaint>()
                 .eq(Complaint::getDeleted, 0)
                 .orderByDesc(Complaint::getId);
         if (status != null) {
             q.eq(Complaint::getStatus, status);
         }
+        if (type != null) {
+            q.eq(Complaint::getType, type); // ~~~
+        }
         IPage<Complaint> page = complaintMapper.selectPage(new Page<>(pageNum, pageSize), q);
-        return PageResult.of(page.convert(this::toVO));
+        Map<Long, String> userMap = loadUserNames(page.getRecords());
+        Map<Long, String> merchantMap = loadMerchantNames(page.getRecords()); // ~~~
+        return PageResult.of(page.convert(c -> toVO(c, userMap.get(c.getUserId()), merchantMap.get(c.getMerchantId()))));
     }
 
     @Override
@@ -81,6 +102,13 @@ public class ComplaintServiceImpl implements ComplaintService {
         Complaint c = complaintMapper.selectById(id);
         if (c == null) {
             throw new BusinessException(ErrorCode.NOT_FOUND);
+        }
+        // 契约 6.6：处理说明为必填，且已关闭的投诉不再重复处理 ~~~
+        if (dto.effectiveRemark() == null || dto.effectiveRemark().isBlank()) {
+            throw new BusinessException(ErrorCode.PARAM_INVALID, "处理说明不能为空"); // ~~~
+        }
+        if (c.getStatus() != null && (c.getStatus() == 2 || c.getStatus() == 3)) {
+            throw new BusinessException(ErrorCode.BIZ_FAILED, "该投诉已处理完成"); // ~~~
         }
         int before = c.getStatus();
         // 契约 6.6：PROCESS→status=1(处理中)，CLOSE→status=2(已处理)
@@ -113,14 +141,50 @@ public class ComplaintServiceImpl implements ComplaintService {
         return result;
     }
 
+    /** 批量取投诉人账号 ~~~ */
+    private Map<Long, String> loadUserNames(List<Complaint> list) {
+        List<Long> ids = list.stream().map(Complaint::getUserId)
+                .filter(Objects::nonNull).distinct().collect(Collectors.toList());
+        Map<Long, String> map = new HashMap<>();
+        if (ids.isEmpty()) {
+            return map;
+        }
+        for (SysUser user : sysUserMapper.selectBatchIds(ids)) {
+            map.put(user.getId(), user.getUsername());
+        }
+        return map;
+    }
+
+    /** 批量取被诉商家名称 ~~~ */
+    private Map<Long, String> loadMerchantNames(List<Complaint> list) {
+        List<Long> ids = list.stream().map(Complaint::getMerchantId)
+                .filter(Objects::nonNull).distinct().collect(Collectors.toList());
+        Map<Long, String> map = new HashMap<>();
+        if (ids.isEmpty()) {
+            return map;
+        }
+        for (Merchant merchant : merchantMapper.selectBatchIds(ids)) {
+            map.put(merchant.getId(), merchant.getMerchantName());
+        }
+        return map;
+    }
+
     private ComplaintVO toVO(Complaint c) {
+        return toVO(c, null, null);
+    }
+
+    /** 投诉实体 → 视图，补齐投诉人、商家与类型文案 ~~~ */
+    private ComplaintVO toVO(Complaint c, String userName, String merchantName) {
         ComplaintVO vo = new ComplaintVO();
         vo.setId(c.getId());
         vo.setComplaintNo(c.getComplaintNo());
         vo.setUserId(c.getUserId());
+        vo.setUserName(userName); // ~~~
         vo.setMerchantId(c.getMerchantId());
+        vo.setMerchantName(merchantName); // ~~~
         vo.setOrderId(c.getOrderId());
         vo.setType(c.getType());
+        vo.setTypeText(typeText(c.getType())); // ~~~
         vo.setContent(c.getContent());
         vo.setStatus(c.getStatus());
         vo.setStatusText(statusText(c.getStatus()));
@@ -128,6 +192,18 @@ public class ComplaintServiceImpl implements ComplaintService {
         vo.setHandleTime(c.getHandleTime());
         vo.setCreateTime(c.getCreateTime());
         return vo;
+    }
+
+    /** 投诉类型枚举文案（1 商品质量 / 2 服务态度 / 3 物流 / 4 其他） ~~~ */
+    private String typeText(Integer type) {
+        if (type == null) return "";
+        return switch (type) {
+            case 1 -> "商品质量";
+            case 2 -> "服务态度";
+            case 3 -> "物流问题";
+            case 4 -> "其他";
+            default -> "未知";
+        };
     }
 
     private String statusText(Integer status) {

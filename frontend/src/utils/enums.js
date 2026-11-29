@@ -38,7 +38,8 @@ export const AFTERSALE_STATUS = {
   1: '审核通过',
   2: '处理中',
   3: '已完成',
-  4: '已驳回'
+  4: '已驳回',
+  5: '平台介入中' // DF-4 平台介入状态 ~~~
 }
 
 export const AFTERSALE_STATUS_TYPE = {
@@ -46,7 +47,8 @@ export const AFTERSALE_STATUS_TYPE = {
   1: 'primary',
   2: 'primary',
   3: 'success',
-  4: 'danger'
+  4: 'danger',
+  5: 'danger' // 平台介入中 ~~~
 }
 
 // 商家审核状态：0待审 1通过 2驳回

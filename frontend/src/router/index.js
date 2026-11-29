@@ -156,6 +156,20 @@ const routes = [
     component: () => import('../views/admin/AdminOverviewView.vue'),
     meta: { role: 'ADMIN', title: '数据总览' }
   },
+  // DF-4 平台治理：售后介入工作台 ~~~
+  {
+    path: '/admin/after-sales',
+    name: 'AdminAfterSales',
+    component: () => import('../views/admin/AdminAfterSaleView.vue'),
+    meta: { role: 'ADMIN', title: '售后介入' }
+  },
+  // DF-4 平台治理：平台销售报表 ~~~
+  {
+    path: '/admin/reports',
+    name: 'AdminReports',
+    component: () => import('../views/admin/AdminReportView.vue'),
+    meta: { role: 'ADMIN', title: '平台报表' }
+  },
 
   // 404
   {

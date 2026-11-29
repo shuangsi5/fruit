@@ -1,0 +1,135 @@
+<mxfile host="Electron" agent="WorkBuddy">
+  <diagram id="用例图-平台端" name="用例图-平台端">
+    <mxGraphModel dx="1296" dy="730" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1000" pageHeight="760" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="a1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;aspect=fixed;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;" value="平台管理员" vertex="1">
+          <mxGeometry height="110" width="90" x="40" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;aspect=fixed;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;" value="平台管理员" vertex="1">
+          <mxGeometry height="110" width="90" x="40" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="amer" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;aspect=fixed;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;" value="商家" vertex="1">
+          <mxGeometry height="110" width="90" x="40" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="auser" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;aspect=fixed;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=12;" value="用户" vertex="1">
+          <mxGeometry height="110" width="90" x="40" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="uc1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="审核商家资质&#xa;FR-ADM-01" vertex="1">
+          <mxGeometry height="52" width="250" x="300" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="管理用户账号&#xa;FR-ADM-02" vertex="1">
+          <mxGeometry height="52" width="250" x="300" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="uc3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="处理投诉与平台介入&#xa;FR-ADM-03" vertex="1">
+          <mxGeometry height="52" width="250" x="300" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="查看数据总览&#xa;FR-ADM-04" vertex="1">
+          <mxGeometry height="52" width="250" x="300" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="uc5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="审核商品与分类&#xa;FR-ADM-05" vertex="1">
+          <mxGeometry height="52" width="250" x="650" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="uc6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="管理角色与权限&#xa;FR-ADM-06" vertex="1">
+          <mxGeometry height="52" width="250" x="650" y="150" as="geometry" />
+        </mxCell>
+        <mxCell id="uc7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="配置系统参数&#xa;FR-ADM-07" vertex="1">
+          <mxGeometry height="52" width="250" x="650" y="250" as="geometry" />
+        </mxCell>
+        <mxCell id="uc8" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=12;" value="查看操作日志&#xa;FR-ADM-08" vertex="1">
+          <mxGeometry height="52" width="250" x="650" y="350" as="geometry" />
+        </mxCell>
+        <mxCell id="n1" parent="1" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=18;fillColor=#FAEEDA;strokeColor=#BA7517;fontSize=11;" value="平台介入：商家48小时未处理或用户申诉触发&#xa;对应 AR-03 / AR-04，裁决写入 audit_record" vertex="1">
+          <mxGeometry height="70" width="600" x="300" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="l_mer" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="提交入驻资质" vertex="1">
+          <mxGeometry height="22" width="160" x="120" y="190" as="geometry" />
+        </mxCell>
+        <mxCell id="l_user" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#2C2C2A;" value="投诉 / 申诉" vertex="1">
+          <mxGeometry height="22" width="140" x="380" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="ea1_1" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="135" />
+              <mxPoint x="220" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea1_2" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="135" />
+              <mxPoint x="220" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea1_3" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="135" />
+              <mxPoint x="220" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea1_4" edge="1" parent="1" source="a1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="135" />
+              <mxPoint x="220" y="376" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea2_5" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc5">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="485" />
+              <mxPoint x="570" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea2_6" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc6">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="485" />
+              <mxPoint x="570" y="176" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea2_7" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc7">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="485" />
+              <mxPoint x="570" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ea2_8" edge="1" parent="1" source="a2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=1;endSize=8;strokeColor=#5F5E5A;strokeWidth=1;" target="uc8">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="485" />
+              <mxPoint x="570" y="376" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="emer" edge="1" parent="1" source="amer" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=1;endSize=8;strokeColor=#888780;strokeWidth=1;" target="uc1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="180" y="305" />
+              <mxPoint x="180" y="76" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="euser" edge="1" parent="1" source="auser" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;endArrow=block;endFill=1;endSize=8;strokeColor=#888780;strokeWidth=1;" target="uc3">
+          <mxGeometry relative="1" x="0.0018" as="geometry">
+            <Array as="points">
+              <mxPoint x="200" y="665" />
+              <mxPoint x="200" y="276" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

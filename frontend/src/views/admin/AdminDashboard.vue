@@ -7,6 +7,7 @@
       </div>
       <div class="header-actions">
         <router-link to="/admin/merchants" class="btn btn-primary">审核商家</router-link>
+        <router-link to="/admin/reports" class="btn btn-outline">平台报表</router-link><!-- DF-4 ~~~ -->
         <router-link to="/admin/overview" class="btn btn-outline">数据总览</router-link>
       </div>
     </div>
@@ -64,6 +65,11 @@
           <router-link to="/admin/users" class="quick-item">
             <span class="q-icon blue">户</span>
             <div><div class="q-title">用户账号管理</div><div class="q-desc">查看与管理系统用户</div></div>
+          </router-link>
+          <!-- DF-4 售后平台介入入口 ~~~ -->
+          <router-link to="/admin/after-sales" class="quick-item">
+            <span class="q-icon orange">售</span>
+            <div><div class="q-title">售后介入</div><div class="q-desc">{{ overview.afterSales?.platformPending || 0 }} 单待平台裁决</div></div>
           </router-link>
         </div>
       </div>
@@ -212,6 +218,7 @@ onMounted(loadData)
 }
 .q-icon.red { background: #fdecea; color: var(--danger); }
 .q-icon.blue { background: #e8f0fe; color: #3b82f6; }
+.q-icon.orange { background: #fff4e5; color: #f5a623; } /* DF-4 售后介入 ~~~ */
 .q-title {
   font-weight: 600;
 }
