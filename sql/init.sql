@@ -4,7 +4,7 @@
 -- 字符集: utf8mb4 / utf8mb4_unicode_ci
 -- 引擎: InnoDB
 -- 密码说明: 示例用户密码统一为 bcrypt 加密的 "123456"
---   $2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW (BCrypt, 10轮)
+--   $2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW (BCrypt, 10轮)
 -- ============================================================
 
 DROP DATABASE IF EXISTS fruit_trade_db;
@@ -400,12 +400,12 @@ CREATE TABLE recommendation_log (
 
 -- 用户（密码均为 123456 的 BCrypt 值）
 INSERT INTO sys_user (id, username, password, real_name, phone, email, role, merchant_id, status) VALUES
- (1, 'admin',      '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '系统管理员', '13800000001', 'admin@fruittrade.com',   'ADMIN',    NULL, 1),
- (2, 'merchant01', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '陈鲜果',     '13800000002', 'merchant1@fruit.com',  'MERCHANT', 1,    1),
- (3, 'merchant02', '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '林果园',     '13800000003', 'merchant2@fruit.com',  'MERCHANT', 2,    1),
- (4, 'user01',     '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '张三',       '13800000004', 'user01@fruit.com',     'USER',     NULL, 1),
- (5, 'user02',     '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '李四',       '13800000005', 'user02@fruit.com',     'USER',     NULL, 1),
- (6, 'user03',     '$2a$10$7JB720yubVSZvUI0rEqK/.VqGOVTHYKIiBZ0XQ4KQp0eB6QvYcDcW', '王五',       '13800000006', 'user03@fruit.com',     'USER',     NULL, 1);
+ (1, 'admin',      '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '系统管理员', '13800000001', 'admin@fruittrade.com',   'ADMIN',    NULL, 1),
+ (2, 'merchant01', '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '陈鲜果',     '13800000002', 'merchant1@fruit.com',  'MERCHANT', 1,    1),
+ (3, 'merchant02', '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '林果园',     '13800000003', 'merchant2@fruit.com',  'MERCHANT', 2,    1),
+ (4, 'user01',     '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '张三',       '13800000004', 'user01@fruit.com',     'USER',     NULL, 1),
+ (5, 'user02',     '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '李四',       '13800000005', 'user02@fruit.com',     'USER',     NULL, 1),
+ (6, 'user03',     '$2a$10$CQoFoudD3FM5GktottLfReCnwUKB8QoLHBgdS9NXxMEbg7qxdFjKW', '王五',       '13800000006', 'user03@fruit.com',     'USER',     NULL, 1);
 
 -- 商家（2 个已审核营业中）
 INSERT INTO merchant (id, user_id, merchant_name, license_no, contact_person, contact_phone, address, audit_status, audit_remark, audit_time, status) VALUES

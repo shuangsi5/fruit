@@ -35,7 +35,10 @@ public class JwtUtil {
         claims.put("userId", userId);
         claims.put("username", username);
         claims.put("role", role);
-        claims.put("merchantId", merchantId);
+        // merchantId 允许为空（USER/ADMIN），不写入 null 值，避免 JWT 序列化异常
+        if (merchantId != null) {
+            claims.put("merchantId", merchantId);
+        }
         Date now = new Date();
         Date expire = new Date(now.getTime() + expiration);
         return Jwts.builder()
