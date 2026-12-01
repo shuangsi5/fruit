@@ -452,10 +452,28 @@ INSERT INTO product (id, merchant_id, category_id, name, subtitle, description, 
  (120, 2, 3,  '台湾凤梨',   '无需泡盐水',         '台湾金钻凤梨，甜度高。',       13.80, 18.00, '斤', '整果',   '台湾进口',   10, '2026-11-18', 0, 260,  900);
 
 -- 商品图片
+-- 商品主图（与 frontend/public/img/fruits/ 下的图片一一对应）
 INSERT INTO product_image (product_id, url, sort, is_main) VALUES
- (101, '/img/orange1.jpg', 0, 1), (101, '/img/orange2.jpg', 1, 0),
- (103, '/img/apple1.jpg',  0, 1), (109, '/img/watermelon1.jpg', 0, 1),
- (111, '/img/orange3.jpg', 0, 1), (115, '/img/mango1.jpg', 0, 1);
+ (101, '/img/fruits/orange.jpg',        0, 1),
+ (102, '/img/fruits/mandarin.jpg',      0, 1),
+ (103, '/img/fruits/apple.jpg',         0, 1),
+ (104, '/img/fruits/pear.jpg',          0, 1),
+ (105, '/img/fruits/scallion.jpg',      0, 1),
+ (106, '/img/fruits/blueberry.jpg',     0, 1),
+ (107, '/img/fruits/cherry.jpg',        0, 1),
+ (108, '/img/fruits/mango.jpg',         0, 1),
+ (109, '/img/fruits/watermelon.jpg',    0, 1),
+ (110, '/img/fruits/strawberry.jpg',    0, 1),
+ (111, '/img/fruits/jelly-orange.jpg',  0, 1),
+ (112, '/img/fruits/wogan.jpg',         0, 1),
+ (113, '/img/fruits/apple.jpg',         0, 1),
+ (114, '/img/fruits/crown-pear.jpg',    0, 1),
+ (115, '/img/fruits/guifei-mango.jpg',  0, 1),
+ (116, '/img/fruits/grape.jpg',         0, 1),
+ (117, '/img/fruits/cherry.jpg',        0, 1),
+ (118, '/img/fruits/watermelon.jpg',    0, 1),
+ (119, '/img/fruits/strawberry.jpg',    0, 1),
+ (120, '/img/fruits/pineapple.jpg',     0, 1);
 
 -- 库存（覆盖健康、临期、低库存、零库存）
 INSERT INTO inventory (product_id, merchant_id, stock, locked_stock, safety_stock, warning_level, version) VALUES
