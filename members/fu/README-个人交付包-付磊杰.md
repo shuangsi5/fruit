@@ -10,7 +10,7 @@
 
 本目录是本人（付磊杰）在大作业中承担任务的完整产出，共五部分：
 
-1. **`01-UML图/`**：DF-3 的五类 UML 图，均为 **PlantUML 原生 `.puml` 格式**（可直接用 PlantUML 打开、编辑、导出），并附导出 SVG 预览。
+1. **`UML图/`**：DF-3 的 7 张 UML 图（用例图、活动图、顺序图、状态图，以及 0 层、1 层、2 层数据流图），均为 **PlantUML 原生 `.puml` 格式**（可直接用 PlantUML 打开、编辑、导出），并附导出 SVG 预览；每张图同时提供一份同名 `.drawio` 可编辑文件。
 2. **`需求分析/`**：推荐功能用户故事（6 条）。
 3. **`系统设计/`**：推荐引擎模块设计、评分公式与阈值配置、推荐日志表设计。
 4. **`测试/`**：推荐相关性、冷启动兜底、评分边界、缓存失效四类测试用例与执行记录。
@@ -27,13 +27,16 @@
 
 ```
 members/fu/
-├── 01-UML图/
+├── UML图/
 │   ├── 用例图-推荐.puml              ← 功能模型
 │   ├── 活动图-推荐计算.puml          ← 功能模型（流程分支）
 │   ├── 时序图-推荐计算.puml          ← 行为模型（对象交互）
 │   ├── 状态图-推荐.puml              ← 行为模型（状态流转）
-│   ├── DFD-3-智能推荐.puml           ← 数据模型（数据流向）
-│   └── *.svg                         ← 五张图 SVG 预览
+│   ├── DFD-0-顶层图.puml             ← 数据模型（0 层，系统顶层）
+│   ├── DFD-1-一层图.puml             ← 数据模型（1 层，P1~P4）
+│   ├── DFD-3-智能推荐.puml           ← 数据模型（2 层，P3 细化）
+│   └── 上述七图同名 .drawio          ← draw.io 可编辑版本（可拖动重排）
+│   └── *.svg                         ← 七张图 SVG 预览
 ├── 需求分析/
 │   └── 推荐功能用户故事.md
 ├── 系统设计/
@@ -51,36 +54,38 @@ members/fu/
 
 ---
 
-## 三、五类 UML 图说明与打开方式
+## 三、七张 UML 图说明与打开方式
 
 | 序号 | 图名 | 文件 | 建模内容 |
 |---|---|---|---|
-| 1 | 用例图 | `用例图-推荐.puml` | 参与者（用户、系统/推荐引擎、平台管理员）、系统边界、查看猜你喜欢/查看推荐理由/冷启动兜底/计算评分/采集订单/记录日志/缓存结果/配置权重 8 个用例及 include/extend 关系 |
+| 1 | 用例图 | `用例图-推荐.puml` | 参与者（普通用户、平台管理员）、系统边界与 10 个用例（UC-6.1~UC-6.10），7 条 include、1 条 extend |
 | 2 | 活动图 | `活动图-推荐计算.puml` | 从请求推荐到缓存返回的主流程，含缓存命中、冷启动、候选不足等分支与合流 |
-| 3 | 顺序图 | `时序图-推荐计算.puml` | 用户、前端、GuessYouLike 组件、推荐控制器、推荐服务、推荐引擎、订单库、推荐日志、结果缓存 9 个对象间消息的时间顺序 |
-| 4 | 状态图 | `状态图-推荐.puml` | 推荐生命周期「待计算→已生成→已展示→缓存失效→重新计算」四态及转换 |
-| 5 | 数据流图 | `DFD-3-智能推荐.puml` | 外部实体（用户/订单历史/推荐结果）、5 个处理过程（P3.1~P3.5）、4 个数据存储之间的数据流向 |
+| 3 | 顺序图 | `时序图-推荐计算.puml` | 用户、首页 HomeView、UserFeatureController、RecommendationServiceImpl、本地缓存、HybridRecommendationEngine、MySQL 共 7 个对象间的 22 条消息，含 alt 缓存分支与 opt 补齐分支 |
+| 4 | 状态图 | `状态图-推荐.puml` | 推荐结果生命周期「待计算→计算中→已生成→已展示→已失效→待计算」五态及 8 条迁移，不设终止状态 |
+| 5 | 数据流图 0 层 | `DFD-0-顶层图.puml` | 3 个外部实体（用户、商家、平台管理员）与加工 0 之间的 6 条数据流，界定系统边界 |
+| 6 | 数据流图 1 层 | `DFD-1-一层图.puml` | 加工 0 分解为 P1 用户交易、P2 商品库存、P3 智能推荐、P4 平台治理，配 D1~D5 五个数据存储 |
+| 7 | 数据流图 2 层 | `DFD-3-智能推荐.puml` | P3 细化为 P3.1~P3.6 六个子加工，配 D1~D4 四个数据存储，与 1 层图父子平衡 |
 
 ### 打开 `.puml` 文件
 
-- **方式一（命令行批量出图）**：`java -jar plantuml.jar -tsvg 01-UML图/*.puml`
+- **方式一（命令行批量出图）**：`java -jar plantuml.jar -charset UTF-8 -tsvg UML图/*.puml`
 - **方式二（VS Code 插件）**：安装「PlantUML」扩展，打开 `.puml` 按 `Alt+D` 预览。
 - **方式三（IntelliJ IDEA）**：安装 PlantUML Integration 插件后右键渲染。
-- **只看效果**：直接打开 `01-UML图/` 下同名 `.svg` 图片。
+- **只看效果**：直接打开 `UML图/` 下同名 `.svg` 图片。
 
 > 所有图均符合 PlantUML 标准语法，SVG 预览由 PlantUML 导出，证明文件可正常解析。
 
 ---
 
-## 四、五张图 ↔ 代码 对应关系（重点）
+## 四、七张图 ↔ 代码 对应关系（重点）
 
 | 图 | 图中关键元素 | 对应代码文件（仓库根目录下相对路径） |
 |---|---|---|
-| **用例图** | 查看猜你喜欢、推荐理由、冷启动兜底、配置权重 | 后端 `backend/src/main/java/com/fruittrade/controller/UserFeatureController.java`（推荐接口）；前端 `frontend/src/views/user/HomeView.vue` |
+| **用例图** | 查看猜你喜欢、推荐理由、冷启动兜底、过滤不可推荐商品、配置推荐权重 | 后端 `backend/src/main/java/com/fruittrade/controller/UserFeatureController.java`（推荐接口）；前端 `frontend/src/views/user/HomeView.vue` |
 | **活动图** | 采集订单 → 频次/CF/热销 → 冷启动兜底 → 写日志 → 写缓存 | `backend/src/main/java/com/fruittrade/engine/HybridRecommendationEngine.java`（`recommend`/`hotFallback`）；`service/impl/RecommendationServiceImpl.java`（`loadData`/`recommend`） |
-| **顺序图** | 9 个对象、缓存命中/未命中分支 | `UserFeatureController` → `RecommendationServiceImpl` → `HybridRecommendationEngine` → `OrdersMapper`/`OrderItemMapper`/`RecommendationLogMapper` |
-| **状态图** | 待计算/已生成/已展示/缓存失效 四态 | `RecommendationServiceImpl`（`ConcurrentHashMap` 缓存、`cache-ttl-minutes=30`、`evictUser()`） |
-| **数据流图** | P3.1~P3.5 五个处理、4 个数据存储 | `RecommendationServiceImpl.loadData()`/`recommend()`；数据存储对应 `sql/init.sql` 中的 `order_item`、`recommendation_log`、`product` 表与本地缓存 |
+| **顺序图** | 7 个对象、22 条消息、缓存命中/未命中分支 | `UserFeatureController` → `RecommendationServiceImpl` → `HybridRecommendationEngine` → `OrdersMapper`/`OrderItemMapper`/`RecommendationLogMapper` |
+| **状态图** | 待计算/计算中/已生成/已展示/已失效 五态 | `RecommendationServiceImpl`（`ConcurrentHashMap` 缓存、`cache-ttl-minutes=30`、`evictUser()`） |
+| **数据流图** | 0/1 层为系统级（P1~P4、D1~D5），2 层为 P3.1~P3.6 六个处理与 D1~D4 四个数据存储 | `RecommendationServiceImpl.loadData()`/`recommend()`；数据存储对应 `sql/init.sql` 中的 `order_item`、`recommendation_log`、`product` 表与本地缓存 |
 
 ### 推荐算法的评分公式（与代码一致）
 
@@ -164,7 +169,7 @@ npm run dev           # 浏览器访问终端提示的地址（默认 http://loc
 
 ## 七、可直接写入个人报告的内容说明
 
-> 本人（付磊杰）负责 **DF-3 智能推荐数据流** 的分析、建模与实现。在需求分析阶段，绘制了**用例图**梳理用户、系统（推荐引擎）与平台管理员在推荐功能中的功能边界，绘制**活动图**描述推荐计算的主流程与缓存命中、冷启动兜底、候选不足等分支；在系统设计阶段，绘制**顺序图**刻画前端、推荐控制器、推荐服务、推荐引擎与订单库/推荐日志/缓存之间的消息交互，绘制**状态图**定义推荐从「待计算」到「已生成/已展示/缓存失效」的生命周期流转，绘制**数据流图**明确外部实体、处理过程与数据存储之间的数据流向。在编码实现阶段，本人承担了混合推荐引擎（`HybridRecommendationEngine`，含购买频次、User-Based 协同过滤、近 30 天热销度加权与冷启动兜底）、推荐接口与用户端「猜你喜欢」展示组件及推荐理由标签，并实现了 30 分钟结果缓存与推荐日志留痕。上述五类图均使用 PlantUML 绘制并以 `.puml` 原生格式保存，可直接打开编辑；图与代码文件的对应关系已在第四章列表中说明。
+> 本人（付磊杰）负责 **DF-3 智能推荐数据流** 的分析、建模与实现。在需求分析阶段，绘制了**用例图**梳理普通用户与平台管理员在推荐功能中的功能边界（推荐引擎作为系统内部构件，用包含关系表达，不作为参与者），绘制**活动图**描述推荐计算的主流程与缓存命中、冷启动兜底、候选不足等分支；在系统设计阶段，绘制**顺序图**刻画前端、推荐控制器、推荐服务、推荐引擎与订单库/推荐日志/缓存之间的消息交互，绘制**状态图**定义推荐从「待计算」到「已生成/已展示/缓存失效」的生命周期流转，绘制 0—2 层**数据流图**明确外部实体、处理过程与数据存储之间的数据流向。在编码实现阶段，本人承担了混合推荐引擎（`HybridRecommendationEngine`，含购买频次、User-Based 协同过滤、近 30 天热销度加权与冷启动兜底）、推荐接口与用户端「猜你喜欢」展示组件及推荐理由标签，并实现了 30 分钟结果缓存与推荐日志留痕。上述七张图均使用 PlantUML 绘制并以 `.puml` 原生格式保存，可直接打开编辑；图与代码文件的对应关系已在第四章列表中说明。
 
 ---
 
