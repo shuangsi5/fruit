@@ -1,0 +1,175 @@
+<mxfile host="Electron" agent="ChengYexuan">
+  <diagram id="时序图-库存预警" name="时序图-库存预警">
+    <mxGraphModel dx="857" dy="754" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1100" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="h1" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="商家" vertex="1">
+          <mxGeometry height="44" width="140" x="40" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h2" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="商家端前端&#xa;Vue3" vertex="1">
+          <mxGeometry height="44" width="140" x="220" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h3" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="网关/鉴权&#xa;JWT" vertex="1">
+          <mxGeometry height="44" width="140" x="400" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h4" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="库存服务&#xa;InventoryService" vertex="1">
+          <mxGeometry height="44" width="150" x="580" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h5" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="预警引擎&#xa;RuleBasedWarningEngine" vertex="1">
+          <mxGeometry height="44" width="180" x="780" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h6" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="定时任务&#xa;InventoryWarningJob" vertex="1">
+          <mxGeometry height="44" width="160" x="1000" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="h7" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#F5F5F5;strokeColor=#333;fontStyle=1;" value="MySQL&#xa;product/inventory" vertex="1">
+          <mxGeometry height="44" width="160" x="1200" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="l1" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="104" as="sourcePoint" />
+            <mxPoint x="110" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l2" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="104" as="sourcePoint" />
+            <mxPoint x="290" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l3" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="104" as="sourcePoint" />
+            <mxPoint x="470" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l4" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="655" y="104" as="sourcePoint" />
+            <mxPoint x="655" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l5" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="104" as="sourcePoint" />
+            <mxPoint x="870" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l6" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="104" as="sourcePoint" />
+            <mxPoint x="1080" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="l7" edge="1" parent="1" style="endArrow=none;dashed=1;strokeColor=#999999;html=1;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="104" as="sourcePoint" />
+            <mxPoint x="1280" y="1000" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p1" parent="1" style="text;html=1;strokeColor=none;fillColor=#E6F1FB;align=left;fontStyle=1;spacingLeft=8;" value="阶段一：每日 02:00 定时全量扫描" vertex="1">
+          <mxGeometry height="28" width="320" x="40" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="m1" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="1 scan() 触发">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1080" y="170" as="sourcePoint" />
+            <mxPoint x="870" y="170" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m2" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="2 查询在售商品 JOIN 库存">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="210" as="sourcePoint" />
+            <mxPoint x="1280" y="210" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m3" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="3 商品与库存列表">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="250" as="sourcePoint" />
+            <mxPoint x="870" y="250" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m4" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="4 查询近7日销量(order_item)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="290" as="sourcePoint" />
+            <mxPoint x="1280" y="290" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m5" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="5 销量数据">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="330" as="sourcePoint" />
+            <mxPoint x="870" y="330" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="loop" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFF2CC;strokeColor=#D6B656;align=left;spacingLeft=8;" value="loop 每个在售商品：evaluate() → 临期/损耗/库存不足 → level=max → UPDATE inventory.warning_level" vertex="1">
+          <mxGeometry height="50" width="560" x="760" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="6 扫描完成">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="440" as="sourcePoint" />
+            <mxPoint x="1080" y="440" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="p2" parent="1" style="text;html=1;strokeColor=none;fillColor=#E1F5EE;align=left;fontStyle=1;spacingLeft=8;" value="阶段二：商家实时查询预警" vertex="1">
+          <mxGeometry height="28" width="280" x="40" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="7 打开库存与预警页">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="110" y="530" as="sourcePoint" />
+            <mxPoint x="290" y="530" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m8" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="8 GET /api/merchant/inventory/warnings">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="580" as="sourcePoint" />
+            <mxPoint x="470" y="580" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m9" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="9 鉴权通过 → warnings(merchantId)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="470" y="630" as="sourcePoint" />
+            <mxPoint x="655" y="630" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m10" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="10 查 warning_level≥阈值 的库存">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="655" y="680" as="sourcePoint" />
+            <mxPoint x="1280" y="680" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m11" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="11 预警商品行">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1280" y="720" as="sourcePoint" />
+            <mxPoint x="655" y="720" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m12" edge="1" parent="1" style="endArrow=block;endFill=1;html=1;" value="12 evaluate() 实时重算详情">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="655" y="770" as="sourcePoint" />
+            <mxPoint x="870" y="770" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m13" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="13 WarningResult(等级/类型/建议)">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="870" y="820" as="sourcePoint" />
+            <mxPoint x="655" y="820" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m14" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="14 Result&lt;List&lt;WarningVO&gt;&gt;">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="655" y="870" as="sourcePoint" />
+            <mxPoint x="290" y="870" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="m15" edge="1" parent="1" style="endArrow=open;dashed=1;html=1;" value="15 展示预警清单与处理入口">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="290" y="920" as="sourcePoint" />
+            <mxPoint x="110" y="920" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FAEEDA;strokeColor=#BA7517;align=left;fontSize=11;" value="说明：定时任务结果落库 inventory.warning_level；&#xa;实时查询再次调用引擎保证商家看到最新详情。" vertex="1">
+          <mxGeometry height="70" width="360" x="40" y="960" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

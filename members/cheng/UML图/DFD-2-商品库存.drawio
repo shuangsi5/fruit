@@ -1,0 +1,128 @@
+<mxfile host="Electron" agent="ChengYexuan">
+  <diagram id="DFD-2-商品库存" name="DFD-2-商品库存">
+    <mxGraphModel dx="1007" dy="884" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1000" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="e_mer" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;" value="商家" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e_job" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;" value="定时任务&#xa;每日02:00" vertex="1">
+          <mxGeometry height="60" width="120" x="40" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="e_user" parent="1" style="shape=rect;html=1;whiteSpace=wrap;fillColor=#FFE6CC;strokeColor=#D79B00;fontStyle=1;" value="用户端&#xa;(浏览/下单)" vertex="1">
+          <mxGeometry height="60" width="120" x="1220" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.1&#xa;商品录入与上架" vertex="1">
+          <mxGeometry height="80" width="170" x="260" y="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p2" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.2&#xa;分类与图片归档" vertex="1">
+          <mxGeometry height="80" width="170" x="260" y="280" as="geometry" />
+        </mxCell>
+        <mxCell id="p3" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.3&#xa;库存初始化/调整" vertex="1">
+          <mxGeometry height="80" width="170" x="520" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="p4" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.4&#xa;库存变动流水记账" vertex="1">
+          <mxGeometry height="80" width="170" x="520" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="p5" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.5&#xa;临期与损耗预警计算" vertex="1">
+          <mxGeometry height="80" width="170" x="260" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="p6" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.6&#xa;发货履约扣减库存" vertex="1">
+          <mxGeometry height="80" width="170" x="520" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="p7" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#DAE8FC;strokeColor=#6C8EBF;" value="P2.7&#xa;商家端看板展示" vertex="1">
+          <mxGeometry height="80" width="170" x="800" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="D1 product&#xa;商品表" vertex="1">
+          <mxGeometry height="70" width="160" x="780" y="80" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="D2 category&#xa;分类表" vertex="1">
+          <mxGeometry height="70" width="160" x="1000" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="d3" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="D3 product_image&#xa;商品图片表" vertex="1">
+          <mxGeometry height="70" width="160" x="1000" y="320" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="D4 inventory&#xa;库存表" vertex="1">
+          <mxGeometry height="70" width="160" x="780" y="500" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" parent="1" style="shape=cylinder3;boundedLbl=1;backgroundOutline=1;whiteSpace=wrap;html=1;fillColor=#E1D5E7;strokeColor=#9673A6;" value="D5 inventory_log&#xa;库存流水表" vertex="1">
+          <mxGeometry height="70" width="160" x="1000" y="560" as="geometry" />
+        </mxCell>
+        <mxCell id="f1" edge="1" parent="1" source="e_mer" style="endArrow=block;endFill=1;html=1;" target="p1" value="商品信息/图片/库存">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f2" edge="1" parent="1" source="e_mer" style="endArrow=block;endFill=1;html=1;" target="p3" value="库存调整指令">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f3" edge="1" parent="1" source="e_mer" style="endArrow=block;endFill=1;html=1;" target="p6" value="发货确认">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f4" edge="1" parent="1" source="e_job" style="endArrow=block;endFill=1;html=1;" target="p5" value="扫描触发">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f5" edge="1" parent="1" source="p1" style="endArrow=block;endFill=1;html=1;" target="p2" value="分类ID/图片URL">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f6" edge="1" parent="1" source="p1" style="endArrow=block;endFill=1;html=1;" target="p3" value="初始库存">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f7" edge="1" parent="1" source="p1" style="endArrow=block;endFill=1;html=1;" target="d1" value="写入商品">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f8" edge="1" parent="1" source="p2" style="endArrow=block;endFill=1;html=1;" target="d2" value="分类关联">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f9" edge="1" parent="1" source="p2" style="endArrow=block;endFill=1;html=1;" target="d3" value="图片归档">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f10" edge="1" parent="1" source="p3" style="endArrow=block;endFill=1;html=1;" target="d4" value="stock/safety_stock">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f11" edge="1" parent="1" source="p3" style="endArrow=block;endFill=1;html=1;" target="p4" value="变动量">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f12" edge="1" parent="1" source="p4" style="endArrow=block;endFill=1;html=1;" target="d5" value="流水记录">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f13" edge="1" parent="1" source="d1" style="endArrow=block;endFill=1;html=1;" target="p5" value="生产日期/保质期">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f14" edge="1" parent="1" source="d4" style="endArrow=block;endFill=1;html=1;" target="p5" value="库存与安全线">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f15" edge="1" parent="1" source="p5" style="endArrow=block;endFill=1;html=1;" target="d4" value="回写 warning_level">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f16" edge="1" parent="1" source="p6" style="endArrow=block;endFill=1;html=1;" target="d4" value="扣锁定库存">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f17" edge="1" parent="1" source="p6" style="endArrow=block;endFill=1;html=1;" target="p4" value="出库记账">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f18" edge="1" parent="1" source="d1" style="endArrow=block;endFill=1;html=1;" target="p7" value="商品列表">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f19" edge="1" parent="1" source="d4" style="endArrow=block;endFill=1;html=1;" target="p7" value="库存/预警">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="f20" edge="1" parent="1" source="p7" style="endArrow=block;endFill=1;html=1;edgeStyle=orthogonalEdgeStyle;" target="e_mer" value="看板/预警清单">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="885" y="720" />
+              <mxPoint x="100" y="720" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="f21" edge="1" parent="1" source="d1" style="endArrow=block;endFill=1;html=1;" target="e_user" value="在售商品信息">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FAEEDA;strokeColor=#BA7517;align=left;fontSize=11;" value="跨流衔接：&#xa;· DF-1 下单调用库存预占（读/写 D4）&#xa;· DF-3 读 D1 作推荐候选&#xa;· DF-4 审核结果决定商家能否进入本流上架" vertex="1">
+          <mxGeometry height="110" width="300" x="1040" y="700" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
