@@ -1,38 +1,73 @@
 @startuml
-' 图名：推荐功能用例图
+' 图名：智能推荐功能用例图（DF-3）
 ' 撰写成员：付磊杰
-' 版本：v1.0
+' 版本：v1.1（修订：删除"系统"参与者；补全 include/extend；新增候选过滤用例；重排版面）
 ' 对应需求：FR-6.1~FR-6.3（SRS 第 3.6 节 个性化推荐）
 
-left to right direction
-skinparam packageStyle rectangle
+title <size:18><b>智能推荐功能用例图</b></size>\n<size:12>水果交易智能管理系统 · DF-3 智能推荐数据流</size>
 
-actor "用户" as user
-actor "系统（推荐引擎）" as sys
-actor "平台管理员" as admin
-
-rectangle "个性化推荐（FR-6）" {
-  usecase "UC-6.1 查看猜你喜欢" as uc1
-  usecase "UC-6.2 查看推荐理由" as uc2
-  usecase "UC-6.3 冷启动热销兜底" as uc3
-  usecase "UC-6.4 计算推荐评分" as uc4
-  usecase "UC-6.5 采集历史订单" as uc5
-  usecase "UC-6.6 记录推荐日志" as uc6
-  usecase "UC-6.7 缓存推荐结果(30min)" as uc7
-  usecase "UC-6.8 配置推荐权重" as uc8
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam nodesep 25
+skinparam ranksep 50
+skinparam actorStyle awesome
+skinparam actor {
+  BackgroundColor #FFF4E6
+  BorderColor #D79B00
+  FontSize 13
+}
+skinparam usecase {
+  BackgroundColor #EAF3FB
+  BorderColor #3C7DBF
+  FontColor #1F3B5B
+  FontSize 13
+  BorderThickness 1
+}
+skinparam rectangle {
+  BackgroundColor #FCFDFE
+  BorderColor #3C7DBF
+  BorderThickness 1.2
+  FontSize 14
 }
 
-user --> uc1
-uc1 ..> uc4 : <<include>>
-uc1 ..> uc2 : <<include>>
-uc4 ..> uc5 : <<include>>
-uc4 ..> uc7 : <<include>>
-uc3 ..> uc4 : <<extend>>（新用户无历史记录时）
+actor "普通用户" as User
+actor "平台管理员" as Admin
 
-sys --> uc4
-sys --> uc5
-sys --> uc6
-sys --> uc7
+rectangle "水果交易智能管理系统 —— 个性化推荐（FR-6）" {
+  usecase "UC-6.1\n查看「猜你喜欢」" as UC1
+  usecase "UC-6.2\n查看推荐理由" as UC2
+  usecase "UC-6.3\n生成推荐结果" as UC3
+  usecase "UC-6.4\n计算混合推荐评分" as UC4
+  usecase "UC-6.5\n冷启动热销兜底" as UC5
+  usecase "UC-6.6\n采集购买记录" as UC6
+  usecase "UC-6.7\n过滤不可推荐商品" as UC7
+  usecase "UC-6.8\n记录推荐日志" as UC8
+  usecase "UC-6.9\n缓存推荐结果" as UC9
+  usecase "UC-6.10\n配置推荐权重" as UC10
+}
 
-admin --> uc8
+User --> UC1
+Admin --> UC10
+
+' 包含关系：一次完整的推荐展示必然包含的行为
+UC1 ..> UC2 : <<include>>
+UC1 ..> UC3 : <<include>>
+UC3 ..> UC4 : <<include>>
+UC4 ..> UC6 : <<include>>
+UC4 ..> UC7 : <<include>>
+UC3 ..> UC8 : <<include>>
+UC3 ..> UC9 : <<include>>
+
+' 扩展关系：仅当目标用户无任何历史购买记录时触发
+UC5 ..> UC3 : <<extend>>\n条件：无历史购买记录
+
+legend bottom
+  <b>说明</b>
+  1. 参与者：普通用户（主要）、平台管理员（次要）；系统内部行为一律用 <<include>> 表达，不把系统本身画成参与者。
+  2. 用例编号与《需求规格说明书》FR-6.1~FR-6.3 一一对应。
+  3. UC-6.7 过滤规则：已下架、库存为 0、剩余保质期 ≤ 1 天、用户已购买的商品不进入候选集（INT-REC-03）。
+  4. UC-6.9 缓存键 reco:{userId}:{scene}，TTL 30 分钟；订单完成或售后变更时由 evictUser 主动失效。
+endlegend
+
 @enduml
