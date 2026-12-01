@@ -70,6 +70,13 @@ business:
   after-sale-limit-days: 7
   freight: 0.00
 
+# 平台售后介入配置（DF-4） ~~~
+after-sale:
+  handle-timeout-hours: 48        # 商家处理时限，超时自动转平台介入 ~~~
+  timeout-cron: "0 0 * * * ?"     # 超时扫描频率，默认每小时 ~~~
+  timeout-scan-enabled: true      # 是否开启超时扫描 ~~~
+
+
 logging:
   level:
     com.fruittrade: debug

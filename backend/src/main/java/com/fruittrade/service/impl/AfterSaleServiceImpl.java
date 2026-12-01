@@ -114,6 +114,10 @@ public class AfterSaleServiceImpl implements AfterSaleService {
         if (as == null || !as.getMerchantId().equals(merchantId)) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
+        // 已转平台介入（status=5）的售后单由平台裁决，商家不再处理 ~~~
+        if (as.getStatus() != null && as.getStatus() == 5) {
+            throw new BusinessException(ErrorCode.BIZ_FAILED, "该售后单已转平台介入，请等待平台裁决");
+        }
         int before = as.getStatus();
         int after = dto.getStatus() != null ? dto.getStatus()
                 : ("REJECT".equalsIgnoreCase(dto.getAction()) ? 4 : 1);
@@ -171,6 +175,7 @@ public class AfterSaleServiceImpl implements AfterSaleService {
             case 1, 2 -> "已同意";
             case 3 -> "已完成";
             case 4 -> "已驳回";
+            case 5 -> "平台介入中"; // ~~~
             default -> "未知";
         };
     }

@@ -15,6 +15,8 @@
         <router-link to="/admin/merchants" class="side-item">商家审核</router-link>
         <router-link to="/admin/users" class="side-item">用户管理</router-link>
         <router-link to="/admin/complaints" class="side-item">投诉处理</router-link>
+        <router-link to="/admin/after-sales" class="side-item">售后介入</router-link><!-- DF-4 ~~~ -->
+        <router-link to="/admin/reports" class="side-item">平台报表</router-link><!-- DF-4 ~~~ -->
         <router-link to="/admin/overview" class="side-item">数据总览</router-link>
       </template>
     </nav>
