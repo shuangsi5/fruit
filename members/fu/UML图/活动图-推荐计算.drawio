@@ -1,68 +1,211 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" agent="doubao" version="24.7.17" type="device">
-  <diagram id="b02f0f2d1276" name="活动图-推荐计算">
-    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1060" pageHeight="1900" math="0" shadow="0">
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" type="device">
+  <diagram id="activity-recommend" name="活动图-推荐计算">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1100" pageHeight="1920" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n1" value="" style="ellipse;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1"><mxGeometry x="478" y="40" width="24" height="24" as="geometry"/></mxCell>
-        <mxCell id="n2" value="用户打开系统首页" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="95" width="260" height="46" as="geometry"/></mxCell>
-        <mxCell id="n3" value="前端携带 JWT 调用&lt;br&gt;GET /api/recommendations?scene=HOME&amp;limit=10" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="165" width="360" height="64" as="geometry"/></mxCell>
-        <mxCell id="n4" value="缓存 reco:{userId}:{scene}&lt;br&gt;存在未过期结果？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="262" width="260" height="96" as="geometry"/></mxCell>
-        <mxCell id="n5" value="读取缓存中的推荐结果" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="286" width="190" height="46" as="geometry"/></mxCell>
-        <mxCell id="n6" value="查询近 180 天订单（状态 1/2/3）与订单明细，&lt;br&gt;汇总「用户—商品」购买次数" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="400" width="360" height="64" as="geometry"/></mxCell>
-        <mxCell id="n7" value="统计近 30 天各商品销量" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="488" width="260" height="46" as="geometry"/></mxCell>
-        <mxCell id="n8" value="筛选候选商品&lt;br&gt;（在售、库存 &gt; 0、剩余保质期 &gt; 1 天）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="562" width="360" height="64" as="geometry"/></mxCell>
-        <mxCell id="n9" value="该用户存在历史购买记录？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="652" width="260" height="96" as="geometry"/></mxCell>
-        <mxCell id="n10" value="计算购买频次得分&lt;br&gt;freq(u,i) = c(u,i) / max" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="788" width="360" height="60" as="geometry"/></mxCell>
-        <mxCell id="n11" value="计算 User-Based 协同过滤&lt;br&gt;余弦相似度，取 Top-20 邻居" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="876" width="360" height="60" as="geometry"/></mxCell>
-        <mxCell id="n12" value="计算热销度得分&lt;br&gt;hot(i) = s(i) / max" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="964" width="360" height="60" as="geometry"/></mxCell>
-        <mxCell id="n13" value="加权合成得分&lt;br&gt;score = 0.5×freq + 0.3×cf + 0.2×hot" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="1052" width="360" height="60" as="geometry"/></mxCell>
-        <mxCell id="n14" value="按得分降序排序" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="1140" width="260" height="46" as="geometry"/></mxCell>
-        <mxCell id="n15" value="候选商品数 ≥ limit？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="1214" width="260" height="96" as="geometry"/></mxCell>
-        <mxCell id="n16" value="按得分截取前 limit 条" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="100" y="1236" width="190" height="46" as="geometry"/></mxCell>
-        <mxCell id="n17" value="用热销榜补齐候选并去重" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="670" y="1236" width="200" height="46" as="geometry"/></mxCell>
-        <mxCell id="n18" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#3C7DBF;" vertex="1" parent="1"><mxGeometry x="477" y="1340" width="26" height="26" as="geometry"/></mxCell>
-        <mxCell id="n19" value="生成推荐理由&lt;br&gt;（常购 / 相似口味 / 热销）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="310" y="1390" width="360" height="60" as="geometry"/></mxCell>
-        <mxCell id="n20" value="按近 30 天销量取热销榜 TopN" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="680" y="670" width="210" height="60" as="geometry"/></mxCell>
-        <mxCell id="n21" value="推荐理由固定为&lt;br&gt;「近30天热销商品」" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="680" y="760" width="210" height="60" as="geometry"/></mxCell>
-        <mxCell id="n22" value="清理该用户旧日志并写入 recommendation_log" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="290" y="1480" width="400" height="50" as="geometry"/></mxCell>
-        <mxCell id="n23" value="结果写入本地缓存（TTL 30 分钟）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="360" y="1556" width="260" height="46" as="geometry"/></mxCell>
-        <mxCell id="n24" value="" style="rhombus;fillColor=#FFFFFF;strokeColor=#3C7DBF;" vertex="1" parent="1"><mxGeometry x="477" y="1626" width="26" height="26" as="geometry"/></mxCell>
-        <mxCell id="n25" value="返回 List&lt;RecommendationVO&gt;（截取前 limit 条）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="280" y="1676" width="420" height="50" as="geometry"/></mxCell>
-        <mxCell id="n26" value="前端渲染「为您推荐」卡片与理由标签" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="350" y="1752" width="280" height="46" as="geometry"/></mxCell>
-        <mxCell id="n27" value="" style="ellipse;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1"><mxGeometry x="480" y="1832" width="20" height="20" as="geometry"/></mxCell>
-        <mxCell id="n28" value="" style="ellipse;fillColor=none;strokeColor=#2F5D8A;strokeWidth=3;" vertex="1" parent="1"><mxGeometry x="472" y="1824" width="36" height="36" as="geometry"/></mxCell>
-        <mxCell id="e29" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e30" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e31" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e32" value="是" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e33" value="否" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n6"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e34" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n6" target="n7"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e35" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n7" target="n8"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e36" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n8" target="n9"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e37" value="是" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n9" target="n10"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e38" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n10" target="n11"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e39" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n11" target="n12"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e40" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n12" target="n13"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e41" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n13" target="n14"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e42" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n14" target="n15"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e43" value="是" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n15" target="n16"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e44" value="否" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n15" target="n17"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e45" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n16" target="n18"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="195" y="1353"/></Array></mxGeometry></mxCell>
-        <mxCell id="e46" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n17" target="n18"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="770" y="1353"/></Array></mxGeometry></mxCell>
-        <mxCell id="e47" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n18" target="n19"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e48" value="否 · 冷启动" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n9" target="n20"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e49" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n20" target="n21"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e50" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n21" target="n22"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="910" y="820"/><mxPoint x="910" y="1505"/></Array></mxGeometry></mxCell>
-        <mxCell id="e51" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n19" target="n22"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e52" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n22" target="n23"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e53" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n23" target="n24"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e54" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="n24"><mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="55" y="309"/><mxPoint x="55" y="1639"/></Array></mxGeometry></mxCell>
-        <mxCell id="e55" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n24" target="n25"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e56" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n25" target="n26"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e57" value="" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n26" target="n27"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="n58" value="旁路说明&lt;br&gt;用户订单完成、售后状态变更时调用 evictUser(userId)，&lt;br&gt;主动清除该用户全部缓存，下次请求重新走「缓存未命中」分支。" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFDE7;strokeColor=#C9B037;fontSize=11;fontColor=#333333;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="730" y="1560" width="290" height="96" as="geometry"/></mxCell>
+        <mxCell id="title" value="推荐计算活动图" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="330" y="12" width="500" height="34" as="geometry"/>
+        </mxCell>
+        <mxCell id="start" value="" style="ellipse;html=1;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1">
+          <mxGeometry x="460" y="60" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="a0" value="用户打开系统首页" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="100" width="320" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="areq" value="前端携带 JWT 调用&lt;br&gt;GET /api/recommendations?scene=HOME&amp;limit=10" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="250" y="170" width="440" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d1" value="缓存 reco:{userId}:{scene}&lt;br&gt;存在未过期结果？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="340" y="258" width="260" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="aread" value="读取缓存中的推荐结果" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="90" y="276" width="210" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a1" value="查询近 180 天订单（状态 1/2/3）与订单明细，&lt;br&gt;汇总「用户—商品」购买次数" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="300" y="378" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a2" value="统计近 30 天各商品销量" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="350" y="466" width="240" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a3" value="筛选候选商品&lt;br&gt;（在售、库存 &gt; 0、剩余保质期 &gt; 1 天）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="300" y="540" width="340" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="d2" value="该用户存在历史购买记录？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="340" y="628" width="260" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="a14" value="按近 30 天销量取热销榜 TopN" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="720" y="654" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a15" value="推荐理由固定为&lt;br&gt;「近30天热销商品」" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="720" y="742" width="210" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a4" value="计算购买频次得分&lt;br&gt;freq(u,i) = c(u,i) / max" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="748" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a5" value="计算 User-Based 协同过滤&lt;br&gt;余弦相似度，取 Top-20 邻居" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="836" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a6" value="计算热销度得分&lt;br&gt;hot(i) = s(i) / max" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="924" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a7" value="加权合成得分&lt;br&gt;score = 0.5×freq + 0.3×cf + 0.2×hot" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="1012" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="a8" value="按得分降序排序" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1100" width="240" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="d3" value="候选商品数 ≥ limit？" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFF6D6;strokeColor=#D6B656;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1174" width="260" height="88" as="geometry"/>
+        </mxCell>
+        <mxCell id="a9" value="按得分截取前 limit 条" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="90" y="1200" width="210" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="a10" value="用热销榜补齐候选并去重" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="720" y="1200" width="210" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m1" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3C7DBF;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1290" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="a11" value="生成推荐理由&lt;br&gt;（常购 / 相似口味 / 热销）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="310" y="1340" width="320" height="60" as="geometry"/>
+        </mxCell>
+        <mxCell id="m3" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3C7DBF;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1430" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="a12" value="清理该用户旧日志并写入 recommendation_log" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="280" y="1480" width="380" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a13" value="结果写入本地缓存（TTL 30 分钟）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="350" y="1560" width="240" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="m2" value="" style="rhombus;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#3C7DBF;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1634" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="a16" value="返回 List&lt;RecommendationVO&gt;（截取前 limit 条）" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="270" y="1684" width="400" height="50" as="geometry"/>
+        </mxCell>
+        <mxCell id="a17" value="前端渲染「为您推荐」卡片与理由标签" style="rounded=1;arcSize=28;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="340" y="1764" width="260" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="stop_ring" value="" style="ellipse;html=1;fillColor=none;strokeColor=#2F5D8A;strokeWidth=3;" vertex="1" parent="1">
+          <mxGeometry x="452" y="1832" width="36" height="36" as="geometry"/>
+        </mxCell>
+        <mxCell id="stop_dot" value="" style="ellipse;html=1;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1">
+          <mxGeometry x="460" y="1840" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="note1" value="&lt;b&gt;旁路说明&lt;/b&gt;&lt;br&gt;用户订单完成、售后状态变更时调用 evictUser(userId)，主动清除该用户全部缓存，下次请求重新走「缓存未命中」分支。" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFDE7;strokeColor=#C9B037;fontSize=11;fontColor=#333333;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="780" y="1560" width="300" height="96" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="a0">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a0" target="areq">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="areq" target="d1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="是" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="aread">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="否" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d1" target="a1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="aread" target="m2">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="60" y="299"/>
+              <mxPoint x="60" y="1644"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e7" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a1" target="a2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a2" target="a3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a3" target="d2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="是" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="a4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e11" value="否 · 冷启动" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d2" target="a14">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e12" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a14" target="a15">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e13" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a15" target="m3">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="960" y="772"/>
+              <mxPoint x="960" y="1440"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e14" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a4" target="a5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e15" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a5" target="a6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e16" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a6" target="a7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e17" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a7" target="a8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e18" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a8" target="d3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e19" value="是" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="a9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e20" value="否" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="d3" target="a10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e21" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a9" target="m1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="195" y="1300"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e22" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="a10" target="m1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="825" y="1300"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e23" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m1" target="a11">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e24" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a11" target="m3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e25" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m3" target="a12">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e26" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a12" target="a13">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e27" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a13" target="m2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e28" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="m2" target="a16">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e29" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a16" target="a17">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e30" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="a17" target="stop_dot">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

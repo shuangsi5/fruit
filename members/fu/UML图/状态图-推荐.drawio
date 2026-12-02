@@ -1,23 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" agent="doubao" version="24.7.17" type="device">
-  <diagram id="e1340a5829d4" name="状态图-推荐">
-    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="530" pageHeight="954" math="0" shadow="0">
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" type="device">
+  <diagram id="state-recommend" name="状态图-推荐">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="660" pageHeight="900" math="0" shadow="0">
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="n1" value="待计算&lt;br&gt;缓存中无可用结果" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=13;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="120" width="260" height="74" as="geometry"/></mxCell>
-        <mxCell id="n2" value="计算中&lt;br&gt;加载数据并执行算法" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=13;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="300" width="260" height="74" as="geometry"/></mxCell>
-        <mxCell id="n3" value="已生成（已缓存）&lt;br&gt;结果写入缓存，TTL 30 分钟" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=13;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="480" width="260" height="74" as="geometry"/></mxCell>
-        <mxCell id="n4" value="已展示&lt;br&gt;已渲染至「为您推荐」" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=13;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="660" width="260" height="74" as="geometry"/></mxCell>
-        <mxCell id="n5" value="已失效&lt;br&gt;过期或被 evictUser 清除" style="rounded=1;arcSize=12;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=13;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1"><mxGeometry x="40" y="840" width="260" height="74" as="geometry"/></mxCell>
-        <mxCell id="n6" value="" style="ellipse;fillColor=#3C7DBF;strokeColor=#3C7DBF;" vertex="1" parent="1"><mxGeometry x="158" y="40" width="24" height="24" as="geometry"/></mxCell>
-        <mxCell id="e7" value="用户请求推荐位" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n6" target="n1"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e8" value="加载订单/商品数据&lt;br&gt;调用推荐引擎" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n1" target="n2"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e9" value="加权评分完成&lt;br&gt;或冷启动热销兜底完成" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n2" target="n3"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e10" value="接口返回&lt;br&gt;前端渲染" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n3" target="n4"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e11" value="缓存有效期内再次请求&lt;br&gt;直接复用" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=1;entryY=0.65;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n4"><mxGeometry relative="1" x="85" y="-6" as="geometry"><Array as="points"><mxPoint x="390" y="680"/><mxPoint x="390" y="720"/></Array></mxGeometry></mxCell>
-        <mxCell id="e12" value="TTL 到期&lt;br&gt;或订单完成/售后变更" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n4" target="n5"><mxGeometry relative="1" as="geometry"></mxGeometry></mxCell>
-        <mxCell id="e13" value="下一次请求触发重算" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n5" target="n1"><mxGeometry relative="1" x="95" y="0" as="geometry"><Array as="points"><mxPoint x="490" y="874"/><mxPoint x="490" y="154"/></Array></mxGeometry></mxCell>
+        <mxCell id="title" value="推荐结果生命周期状态图" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="80" y="20" width="500" height="40" as="geometry"/>
+        </mxCell>
+        <mxCell id="init" value="" style="ellipse;html=1;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1">
+          <mxGeometry x="280" y="80" width="20" height="20" as="geometry"/>
+        </mxCell>
+        <mxCell id="s1" value="待计算&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4A6478&quot;&gt;缓存中无可用结果&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;align=center;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="140" width="280" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="s2" value="计算中&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4A6478&quot;&gt;加载数据并执行算法&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;align=center;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="300" width="280" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="s3" value="已生成（已缓存）&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4A6478&quot;&gt;结果写入缓存，TTL 30 分钟&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;align=center;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="460" width="280" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="s4" value="已展示&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4A6478&quot;&gt;已渲染至「为您推荐」&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;align=center;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="620" width="280" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="s5" value="已失效&lt;br&gt;&lt;font style=&quot;font-size:11px;color:#4A6478&quot;&gt;过期或被 evictUser 清除&lt;/font&gt;" style="rounded=1;arcSize=6;whiteSpace=wrap;html=1;verticalAlign=top;spacingTop=10;align=center;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="150" y="780" width="280" height="86" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="用户请求推荐位" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="init" target="s1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="加载订单/商品数据&lt;br&gt;调用推荐引擎" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s1" target="s2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="加权评分完成&lt;br&gt;或冷启动热销兜底完成" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s2" target="s3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="接口返回&lt;br&gt;前端渲染" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s3" target="s4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="缓存有效期内再次请求&lt;br&gt;直接复用" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s4">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="646"/>
+              <mxPoint x="470" y="680"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e6" value="TTL 到期&lt;br&gt;或订单完成/售后变更" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="s4" target="s5">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="下一次请求触发重算" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#3C7DBF;strokeWidth=1.2;fontSize=11;fontColor=#1F3B5B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="s5" target="s1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="120" y="823"/>
+              <mxPoint x="120" y="183"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>
