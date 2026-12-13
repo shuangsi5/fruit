@@ -86,6 +86,12 @@ const routes = [
     component: () => import('../views/user/UserProfileView.vue'),
     meta: { role: 'USER', title: '个人中心' }
   },
+  {
+    path: '/flash-sale',
+    name: 'FlashSale',
+    component: () => import('../views/user/FlashSaleView.vue'),
+    meta: { role: 'USER', title: '临期特卖' }
+  },
 
   // ============ 商家端 ============
   {

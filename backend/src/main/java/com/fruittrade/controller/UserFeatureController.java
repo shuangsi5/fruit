@@ -7,10 +7,12 @@ import com.fruittrade.domain.dto.ComplaintDTO;
 import com.fruittrade.domain.vo.AfterSaleVO;
 import com.fruittrade.domain.vo.ComplaintVO;
 import com.fruittrade.domain.vo.RecommendationVO;
+import com.fruittrade.domain.vo.RepurchaseVO;
 import com.fruittrade.security.SecurityUtils;
 import com.fruittrade.service.AfterSaleService;
 import com.fruittrade.service.ComplaintService;
 import com.fruittrade.service.RecommendationService;
+import com.fruittrade.service.RepurchaseService;
 import jakarta.validation.Valid;
 import org.springframework.web.bind.annotation.*;
 
@@ -26,12 +28,15 @@ public class UserFeatureController {
     private final AfterSaleService afterSaleService;
     private final ComplaintService complaintService;
     private final RecommendationService recommendationService;
+    private final RepurchaseService repurchaseService;
 
     public UserFeatureController(AfterSaleService afterSaleService, ComplaintService complaintService,
-                                 RecommendationService recommendationService) {
+                                 RecommendationService recommendationService,
+                                 RepurchaseService repurchaseService) {
         this.afterSaleService = afterSaleService;
         this.complaintService = complaintService;
         this.recommendationService = recommendationService;
+        this.repurchaseService = repurchaseService;
     }
 
     // 售后
@@ -59,5 +64,12 @@ public class UserFeatureController {
             @RequestParam(value = "scene", defaultValue = "HOME") String scene,
             @RequestParam(value = "limit", defaultValue = "10") int limit) {
         return Result.ok(recommendationService.recommend(SecurityUtils.getUserId(), scene, limit));
+    }
+
+    /** 复购到期提醒 */
+    @GetMapping("/repurchase-reminders")
+    public Result<List<RepurchaseVO>> repurchaseReminders(
+            @RequestParam(value = "limit", defaultValue = "5") int limit) {
+        return Result.ok(repurchaseService.reminders(SecurityUtils.getUserId(), limit));
     }
 }

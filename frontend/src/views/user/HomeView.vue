@@ -32,6 +32,37 @@
       <EmptyState v-else text="暂无分类数据" />
     </section>
 
+    <!-- 临期特卖入口 -->
+    <section class="section">
+      <div class="flash-entry">
+        <div class="flash-entry-text">
+          <h2>临期特卖 · 限时折扣</h2>
+          <p>系统智能定价，低价好果，减少浪费</p>
+        </div>
+        <router-link to="/flash-sale" class="btn btn-accent">进入专区 ></router-link>
+      </div>
+    </section>
+
+    <!-- 复购提醒 -->
+    <section class="section" v-if="repurchaseList.length">
+      <div class="section-head">
+        <h2 class="section-title">该补货了</h2>
+        <span class="recommend-hint">根据您的购买周期智能提醒</span>
+      </div>
+      <div class="repurchase-list">
+        <div class="repurchase-item" v-for="r in repurchaseList" :key="r.productId">
+          <router-link :to="'/product/' + r.productId" class="repurchase-img">
+            <img :src="r.mainImage" :alt="r.productName" />
+          </router-link>
+          <div class="repurchase-info">
+            <div class="repurchase-name">{{ r.productName }}</div>
+            <div class="repurchase-reason">{{ r.reason }}</div>
+          </div>
+          <router-link :to="'/product/' + r.productId" class="btn btn-outline btn-sm">去购买</router-link>
+        </div>
+      </div>
+    </section>
+
     <!-- 个性化推荐 -->
     <section class="section">
       <div class="section-head">
@@ -61,7 +92,7 @@
 <script setup>
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { getCategories, getProducts, getRecommendations } from '../../api/user'
+import { getCategories, getProducts, getRecommendations, getRepurchaseReminders } from '../../api/user'
 import ProductCard from '../../components/ProductCard.vue'
 import EmptyState from '../../components/EmptyState.vue'
 
@@ -70,6 +101,7 @@ const keyword = ref('')
 const categories = ref([])
 const recommendList = ref([])
 const hotProducts = ref([])
+const repurchaseList = ref([])
 
 function normalizeProduct(p) {
   return {
@@ -84,7 +116,11 @@ function normalizeProduct(p) {
     salesCount: p.salesCount,
     merchantName: p.merchantName,
     stock: p.stock,
-    reason: p.reason
+    reason: p.reason,
+    remainingDays: p.remainingDays,
+    freshnessPercent: p.freshnessPercent,
+    flashSaleId: p.flashSaleId,
+    flashSalePrice: p.flashSalePrice
   }
 }
 
@@ -110,6 +146,12 @@ async function loadData() {
     recommendList.value = Array.isArray(rec) ? rec : rec.list || []
   } catch (e) {
     recommendList.value = []
+  }
+  try {
+    const rp = await getRepurchaseReminders({ limit: 5 })
+    repurchaseList.value = (Array.isArray(rp) ? rp : rp.list || []).filter((r) => r.due)
+  } catch (e) {
+    repurchaseList.value = []
   }
 }
 
@@ -208,6 +250,23 @@ onMounted(loadData)
   grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
   gap: 18px;
 }
+.flash-entry {
+  display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+  background: linear-gradient(135deg, #e07b39, #eaa04f); color: #fff;
+  border-radius: 14px; padding: 24px 32px;
+}
+.flash-entry-text h2 { font-size: 20px; margin-bottom: 6px; }
+.flash-entry-text p { font-size: 13px; opacity: 0.9; }
+.repurchase-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.repurchase-item {
+  display: flex; align-items: center; gap: 12px; background: #fff;
+  border-radius: var(--radius); box-shadow: var(--shadow); padding: 10px 14px;
+}
+.repurchase-img { width: 56px; height: 56px; border-radius: 8px; overflow: hidden; flex: none; }
+.repurchase-img img { width: 100%; height: 100%; object-fit: cover; }
+.repurchase-info { flex: 1; min-width: 0; }
+.repurchase-name { font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.repurchase-reason { font-size: 12px; color: #c0661f; margin-top: 3px; }
 @media (max-width: 768px) {
   .hero {
     padding: 28px 20px;

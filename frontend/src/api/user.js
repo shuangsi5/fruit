@@ -111,3 +111,13 @@ export function submitComplaint(data) {
 export function getRecommendations(params) {
   return request.get('/recommendations', { params })
 }
+
+// 27. 临期特卖专区（公开）
+export function getFlashSales(params) {
+  return request.get('/flash-sales', { params })
+}
+
+// 28. 复购到期提醒
+export function getRepurchaseReminders(params) {
+  return request.get('/repurchase-reminders', { params })
+}

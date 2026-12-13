@@ -2,7 +2,8 @@
   <router-link :to="'/product/' + product.id" class="product-card">
     <div class="card-img">
       <img :src="imageUrl" :alt="product.name" />
-      <span v-if="isLowStock" class="img-tag warning">库存紧张</span>
+      <span v-if="isFlashSale" class="img-tag flash">临期特卖 {{ discountPercent }}折</span>
+      <span v-else-if="isLowStock" class="img-tag warning">库存紧张</span>
       <span v-else-if="isExpiring" class="img-tag danger">临期</span>
     </div>
     <div class="card-info">
@@ -10,7 +11,7 @@
       <div class="card-subtitle">{{ product.subtitle || product.origin || '新鲜水果' }}</div>
       <div v-if="product.reason" class="card-reason">荐 · {{ product.reason }}</div>
       <div class="card-price">
-        <span class="price">{{ formatMoney(product.price) }}</span>
+        <span class="price" :class="{ 'price-sale': isFlashSale }">{{ formatMoney(displayPrice) }}</span>
         <span v-if="product.originalPrice" class="price-original">{{ formatMoney(product.originalPrice) }}</span>
         <span class="unit">/{{ product.unit || '斤' }}</span>
       </div>
@@ -39,6 +40,12 @@ const imageUrl = computed(() => {
 
 const isLowStock = computed(() => props.product.stock !== undefined && props.product.stock > 0 && props.product.stock < 10)
 const isExpiring = computed(() => props.product.remainingDays !== undefined && props.product.remainingDays >= 0 && props.product.remainingDays <= 3)
+const isFlashSale = computed(() => props.product.flashSalePrice != null)
+const displayPrice = computed(() => isFlashSale.value ? props.product.flashSalePrice : props.product.price)
+const discountPercent = computed(() => {
+  if (!isFlashSale.value || !props.product.price) return 0
+  return Math.round(props.product.flashSalePrice / props.product.price * 100)
+})
 </script>
 
 <style scoped>
@@ -81,6 +88,9 @@ const isExpiring = computed(() => props.product.remainingDays !== undefined && p
 .img-tag.danger {
   background: var(--danger);
 }
+.img-tag.flash {
+  background: #e07b39;
+}
 .card-info {
   padding: 14px;
 }
@@ -120,6 +130,9 @@ const isExpiring = computed(() => props.product.remainingDays !== undefined && p
 }
 .card-price .price {
   font-size: 18px;
+}
+.card-price .price-sale {
+  color: #e07b39;
 }
 .unit {
   font-size: 12px;
