@@ -1,15 +1,50 @@
 @startuml
-' 图名：推荐生命周期状态图
+' 图名：推荐结果生命周期状态图（DF-3）
 ' 撰写成员：付磊杰
-' 版本：v1.0
+' 版本：v1.1（修订：补充「计算中」状态；区分 TTL 过期与主动失效；明确为长生命周期对象、无终止状态）
 ' 对应需求：FR-6.1~FR-6.3（SRS 第 3.6 节 个性化推荐）
 
-[*] --> 待计算 : 用户请求且缓存未命中
-待计算 --> 已生成 : 评分计算完成\n(写入 recommendation_log)
-待计算 --> 已生成 : 冷启动热销兜底\n(新用户无历史记录)
-已生成 --> 已展示 : 接口返回\n前端渲染"猜你喜欢"
-已展示 --> 已展示 : 用户完成新订单后\n预取刷新结果
-已展示 --> 缓存失效 : 缓存 TTL(30min) 到期\n或产生新订单
-缓存失效 --> 待计算 : 下次请求触发重新计算
-已展示 --> [*] : 推荐展示闭环完成
+title <size:18><b>推荐结果生命周期状态图</b></size>\n<size:12>水果交易智能管理系统 · DF-3 智能推荐数据流</size>
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+hide empty description
+skinparam state {
+  BackgroundColor #EAF3FB
+  BorderColor #3C7DBF
+  FontColor #1F3B5B
+  FontSize 14
+  AttributeFontSize 11
+  AttributeFontColor #4A6478
+}
+skinparam arrow {
+  Color #3C7DBF
+  FontColor #1F3B5B
+  FontSize 12
+}
+
+state "待计算" as S1
+S1 : 缓存中无可用结果
+
+state "计算中" as S2
+S2 : 加载数据并执行算法
+
+state "已生成（已缓存）" as S3
+S3 : 结果写入缓存，TTL 30 分钟
+
+state "已展示" as S4
+S4 : 已渲染至「为您推荐」
+
+state "已失效" as S5
+S5 : 过期或被 evictUser 清除
+
+[*] --> S1 : 用户请求推荐位
+S1 --> S2 : 加载订单/商品数据\n调用推荐引擎
+S2 --> S3 : 加权评分完成\n或冷启动热销兜底完成
+S3 --> S4 : 接口返回\n前端渲染
+S4 --> S4 : 缓存有效期内再次请求\n直接复用
+S4 --> S5 : TTL 到期\n或订单完成/售后变更
+S5 --> S1 : 下一次请求触发重算
+
 @enduml

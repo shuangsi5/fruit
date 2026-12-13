@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="Claude" version="24.7.17" type="device">
+  <diagram id="usecase-recommend" name="用例图-推荐">
+    <mxGraphModel dx="0" dy="0" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1340" pageHeight="820" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="title" value="智能推荐功能用例图" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="420" y="10" width="500" height="32" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor1" value="普通用户" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFF4E6;strokeColor=#D79B00;fontSize=13;fontColor=#7A4A00;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="40" y="270" width="40" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="actor2" value="平台管理员" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;fillColor=#FFF4E6;strokeColor=#D79B00;fontSize=13;fontColor=#7A4A00;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="40" y="610" width="40" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="boundary" value="水果交易智能管理系统 —— 个性化推荐（FR-6）" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FCFDFE;strokeColor=#3C7DBF;verticalAlign=top;align=center;spacingTop=8;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="220" y="60" width="1060" height="700" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc1" value="UC-6.1&lt;br&gt;查看「猜你喜欢」" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="260" y="300" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc2" value="UC-6.2&lt;br&gt;查看推荐理由" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="520" y="140" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc3" value="UC-6.3&lt;br&gt;生成推荐结果" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="520" y="420" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc5" value="UC-6.5&lt;br&gt;冷启动热销兜底" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="520" y="580" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc4" value="UC-6.4&lt;br&gt;计算混合推荐评分" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="780" y="160" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc8" value="UC-6.8&lt;br&gt;记录推荐日志" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="780" y="340" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc9" value="UC-6.9&lt;br&gt;缓存推荐结果" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="780" y="520" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc6" value="UC-6.6&lt;br&gt;采集购买记录" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="100" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc7" value="UC-6.7&lt;br&gt;过滤不可推荐商品" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="260" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="uc10" value="UC-6.10&lt;br&gt;配置推荐权重" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=12;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="260" y="640" width="200" height="74" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor1" target="uc1">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e2" value="" style="endArrow=none;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.4;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="actor2" target="uc10">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc1" target="uc2">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc1" target="uc3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e5" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.2;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc3" target="uc4">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e6" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc3" target="uc8">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.8;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc3" target="uc9">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e8" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.3;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc4" target="uc6">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e9" value="«include»" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=1;exitY=0.7;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc4" target="uc7">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e10" value="«extend»&lt;br&gt;条件：无历史购买记录" style="endArrow=open;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;dashed=1;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="uc5" target="uc3">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="legend" value="&lt;b&gt;说明&lt;/b&gt;：实线 = 参与者与用例的关联；虚线 + 空心箭头 = 依赖（«include» 包含 / «extend» 扩展，箭头指向被包含或被扩展的用例）。系统内部行为一律用 «include» 表达，不把系统本身画成参与者。UC-6.7 过滤规则：已下架、库存为 0、剩余保质期 ≤ 1 天、用户已购买的商品不进入候选集。" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=10;fillColor=#FFFDE7;strokeColor=#C9B037;fontSize=11;fontColor=#6B5200;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
+          <mxGeometry x="220" y="778" width="1060" height="30" as="geometry"/>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

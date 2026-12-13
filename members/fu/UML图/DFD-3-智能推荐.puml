@@ -1,39 +1,78 @@
 @startuml
-' 图名：智能推荐数据流图（DFD-3）
+' 图名：智能推荐数据流图（DFD-3）—— 2 层图（P3 加工细化）
 ' 撰写成员：付磊杰
-' 版本：v1.0
-' 对应需求：FR-6.1~FR-6.3（SRS 第 3.6 节 个性化推荐）
+' 版本：v1.1（修订：按 DFD 规范重画，外部实体不再直连数据存储；补候选过滤、缓存读写、日志写入；编号与 1 层图、数据库设计一致）
+' 说明：矩形为外部实体，椭圆为加工，圆柱为数据存储
 
-left to right direction
-skinparam rectangleStyle roundcorner
+title <size:17><b>2 层数据流图（P3 智能推荐加工细化）</b></size>\n<size:12>水果交易智能管理系统 · DF-3 智能推荐数据流</size>
 
-rectangle "用户" <<entity>> as user
-rectangle "订单历史\n（DF-1 输出）" <<entity>> as hist
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam nodesep 18
+skinparam ranksep 45
+skinparam usecase {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+  FontColor #1F3B5B
+  FontSize 12
+  BorderThickness 1.2
+}
+skinparam rectangle {
+  BackgroundColor #FFE6CC
+  BorderColor #D79B00
+  FontColor #7A4A00
+  FontSize 13
+  BorderThickness 1.2
+}
+skinparam database {
+  BackgroundColor #E1D5E7
+  BorderColor #9673A6
+  FontColor #4B2E5A
+  FontSize 11
+}
+skinparam arrow {
+  Color #4A6478
+  FontColor #33506B
+  FontSize 10
+}
 
-rectangle "P3.1\n订单历史采集" <<process>> as p1
-rectangle "P3.2\n购买频次统计" <<process>> as p2
-rectangle "P3.3\n协同过滤计算" <<process>> as p3
-rectangle "P3.4\n热销度加权" <<process>> as p4
-rectangle "P3.5\n推荐结果生成" <<process>> as p5
+rectangle "用户" as U
 
-rectangle "D1 订单明细表\norder_item" <<store>> as d1
-rectangle "D2 推荐日志表\nrecommendation_log" <<store>> as d2
-rectangle "D3 推荐缓存\n(TTL 30min)" <<store>> as d3
-rectangle "D4 商品表\nproduct" <<store>> as d4
+usecase "P3.1\n加载与过滤\n推荐数据" as P31
+usecase "P3.2\n购买频次\n得分" as P32
+usecase "P3.3\n用户相似度\n（CF）" as P33
+usecase "P3.4\n近 30 天\n热销度" as P34
+usecase "P3.5\n加权合成\n与排序" as P35
+usecase "P3.6\n生成推荐结果\n与理由" as P36 #FFF2CC
 
-rectangle "推荐结果\n(猜你喜欢 + 理由)" <<entity>> as result
+database "D1 用户与订单库\norders / order_item" as D1
+database "D2 商品与库存库\nproduct / inventory" as D2
+database "D3 推荐日志表\nrecommendation_log" as D3
+database "D4 推荐缓存\nreco:userId:scene" as D4
 
-user --> p1 : 用户ID
-hist --> p1 : 下单产生新订单
-d1 --> p1 : 读取历史购买记录
-p1 --> p2 : 用户-商品购买序列
-p2 --> p3 : 频次向量
-p3 --> p4 : 相似度得分
-d4 --> p4 : 商品销量/状态
-p4 --> p5 : 综合得分
-p5 --> d2 : 写入推荐日志
-p5 --> d3 : 写入缓存
-p5 --> result : 推荐商品+推荐理由
-result --> user : 猜你喜欢 + 理由
-hist --> d1 : 新购买记录回流入历史
+U --> P31 : 推荐请求\n(userId/scene/limit)
+D4 --> P31 : 缓存结果\n（命中/未命中）
+D1 --> P31 : 近 180 天订单与明细
+D2 --> P31 : 在售且库存>0 的候选商品
+
+P31 --> P32 : 用户—商品购买次数
+P32 --> P33 : 频次向量
+P32 --> P35 : 频次得分 freq(u,i)
+P33 --> P35 : 协同得分 cf(u,i)
+D1 --> P34 : 近 30 天销量
+P34 --> P35 : 热销度 hot(i)
+P31 --> P36 : 候选清单\n冷启动标志
+P35 --> P36 : 加权得分\n（降序）
+
+P36 --> U : 「猜你喜欢」清单\n与推荐理由
+P36 --> D3 : 推荐日志\n（分数/来源/理由）
+P36 --> D4 : 写入缓存\n（TTL 30 分钟）
+
+legend bottom
+  <b>图例</b>　矩形 = 外部实体；椭圆 = 加工（P3.1~P3.6）；圆柱 = 数据存储（D1~D4）
+  平衡说明：输入为推荐请求、缓存结果、D1 订单、D2 商品，输出为用户清单、D3 日志、D4 缓存，与 1 层图 P3 完全一致；
+  D4 既是 P3.1 的输入（读缓存）也是 P3.6 的输出（写缓存）。
+endlegend
+
 @enduml

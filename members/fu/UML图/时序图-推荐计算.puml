@@ -1,42 +1,84 @@
 @startuml
-' 图名：推荐计算时序图
+' 图名：推荐计算顺序图（DF-3）
 ' 撰写成员：付磊杰
-' 版本：v1.0
+' 版本：v1.2（按实际代码更正类名/方法签名/返回类型；合并推荐日志到 MySQL；补冷启动与补齐分支；压缩图幅便于排版）
 ' 对应需求：FR-6.1~FR-6.3（SRS 第 3.6 节 个性化推荐）
 
-participant "用户" as u
-participant "前端" as fe
-participant "GuessYouLike 组件" as comp
-participant "推荐控制器\nRecommendationController" as ctrl
-participant "推荐服务\nRecommendationService" as svc
-participant "推荐引擎\nHybridRecommendEngine" as eng
-participant "订单库\norders/order_item" as db
-participant "推荐日志\nrecommendation_log" as log
-participant "结果缓存\nRedis/本地缓存" as cache
+title <size:17><b>推荐计算顺序图</b></size>\n<size:12>水果交易智能管理系统 · DF-3 智能推荐数据流</size>
 
-u -> fe : 打开首页
-fe -> comp : 渲染"猜你喜欢"
-comp -> ctrl : GET /api/recommendations
-ctrl -> svc : getRecommendations(userId, limit)
-svc -> cache : get(userId)
+autonumber
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam sequence {
+  ArrowColor #3C7DBF
+  ActorBorderColor #D79B00
+  LifeLineBorderColor #B0B8C4
+  ParticipantBorderColor #3C7DBF
+  ParticipantBackgroundColor #EAF3FB
+  ParticipantFontColor #1F3B5B
+  MessageAlign left
+  GroupBorderColor #8FA9C6
+  GroupBackgroundColor #F7FAFE
+  ParticipantFontSize 12
+  ActorFontSize 12
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #C9B037
+  FontSize 11
+}
+
+actor "用户" as U
+participant "首页 HomeView" as FE
+participant "推荐接口\nUserFeatureController" as C
+participant "推荐服务\nRecommendationServiceImpl" as S
+participant "本地缓存\nConcurrentHashMap" as CACHE
+participant "推荐引擎\nHybridRecommendationEngine" as E
+database "MySQL\n订单 / 商品 / 推荐日志" as DB
+
+U -> FE : 打开系统首页
+activate FE
+FE -> C : GET /recommendations\n?scene=HOME&limit=10
+activate C
+C -> S : recommend(userId,"HOME",10)
+activate S
+S -> CACHE : get(cacheKey)
+activate CACHE
+CACHE --> S : 命中 / 未命中
+deactivate CACHE
 
 alt 缓存命中
-  cache --> svc : 推荐结果
+  S --> C : List<RecommendationVO>
 else 缓存未命中
-  svc -> eng : recommend(userId)
-  eng -> db : 查询历史订单明细
-  db --> eng : order_item 列表
-  eng -> eng : 频次统计 / 协同过滤 / 热销度加权
+  S -> S : loadData()\n组装 RecommendData
+  S -> DB : 查询近 180 天\n订单与订单明细
+  DB --> S : 用户—商品购买记录
+  S -> DB : 查询近 30 天销量\n与候选商品
+  DB --> S : 销量、候选商品
+  S -> E : recommend(data,userId,scene,limit)
+  activate E
   alt 无历史记录（冷启动）
-    eng -> db : 查询近30天热销榜
-    db --> eng : 热销商品 TopN
+    E -> E : hotFallback() 取热销 TopN
+  else 有历史记录
+    E -> E : 频次 / 余弦 / 热销度\n加权计算
+    E -> E : 按得分降序排序
+    opt 候选不足 limit 条
+      E -> E : 热销榜补齐并去重
+    end
   end
-  eng --> svc : 推荐结果 + 理由
-  svc -> log : 写入推荐日志
-  svc -> cache : set(userId, 结果, 30min)
+  E --> S : List<RecommendItem>
+  deactivate E
+  S -> DB : 清理旧日志\n写入新日志
+  S -> CACHE : put(key,结果,30min)
+  S --> C : List<RecommendationVO>
 end
 
-ctrl --> comp : List<RecommendItemVO>
-comp -> fe : 推荐商品 + 理由标签
-fe --> u : 展示"猜你喜欢"
+deactivate S
+C --> FE : Result(data=列表)
+deactivate C
+FE --> U : 渲染「为您推荐」\n与理由标签
+deactivate FE
+
+
 @enduml

@@ -1,34 +1,68 @@
 @startuml
-' 图名：推荐计算活动图
+' 图名：推荐计算活动图（DF-3）
 ' 撰写成员：付磊杰
-' 版本：v1.0
+' 版本：v1.1（修订：补全缓存键、候选过滤、补齐策略、日志与缓存写入；规范判断与合流）
 ' 对应需求：FR-6.1~FR-6.3（SRS 第 3.6 节 个性化推荐）
 
+title <size:18><b>推荐计算活动图</b></size>\n<size:12>水果交易智能管理系统 · DF-3 智能推荐数据流</size>
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam activity {
+  BackgroundColor #EAF3FB
+  BorderColor #3C7DBF
+  FontColor #1F3B5B
+  FontSize 13
+  DiamondBackgroundColor #FFF6D6
+  DiamondBorderColor #D6B656
+  DiamondFontColor #6B5200
+  StartColor #2F5D8A
+  EndColor #2F5D8A
+  BarColor #3C7DBF
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #C9B037
+  FontSize 11
+}
+
 start
-:【用户】用户请求首页"猜你喜欢";
-if (缓存中存在推荐结果?) then (是)
-  :【系统】直接读取缓存结果;
+:用户打开系统首页;
+:前端携带 JWT 调用\nGET /api/recommendations?scene=HOME&limit=10;
+if (缓存 reco:{userId}:{scene}\n存在未过期结果？) then (是)
+  :读取缓存中的推荐结果;
 else (否)
-  :【系统】采集用户历史订单明细 (order_item);
-  if (存在历史购买记录?) then (是)
-    :【系统】统计购买频次 (按商品聚合);
-    :【系统】计算 User-Based 协同过滤相似度;
-    :【系统】计算近30天热销度;
-    :【系统】按权重合成得分\n(0.5×频次 + 0.3×协同过滤 + 0.2×热销度);
-    if (候选商品数 ≥ N ?) then (是)
-      :【系统】按得分排序取 TopN;
-    else (否·候选不足)
-      :【系统】热销榜补齐候选;
+  :查询近 180 天订单（状态 1/2/3）与订单明细，\n汇总「用户—商品」购买次数;
+  :统计近 30 天各商品销量;
+  :筛选候选商品\n（在售、库存 > 0、剩余保质期 > 1 天）;
+  if (该用户存在历史购买记录？) then (是)
+    :计算购买频次得分\nfreq(u,i) = c(u,i) / max;
+    :计算 User-Based 协同过滤\n余弦相似度，取 Top-20 邻居;
+    :计算热销度得分\nhot(i) = s(i) / max;
+    :加权合成得分\nscore = 0.5×freq + 0.3×cf + 0.2×hot;
+    :按得分降序排序;
+    if (候选商品数 ≥ limit？) then (是)
+      :按得分截取前 limit 条;
+    else (否)
+      :用热销榜补齐候选并去重;
     endif
-    :【系统】生成推荐理由标签\n(常购/相似口味/热销);
-  else (否·冷启动)
-    :【系统】按近30天销量取热销榜 TopN 作为候选;
-    :【系统】推荐理由 = "近30天热销商品";
+    :生成推荐理由\n（常购 / 相似口味 / 热销）;
+  else (否 · 冷启动)
+    :按近 30 天销量取热销榜 TopN;
+    :推荐理由固定为「近30天热销商品」;
   endif
-  :【系统】写入推荐日志 recommendation_log;
-  :【系统】结果写入缓存 (TTL 30 分钟);
+  :清理该用户旧日志并写入 recommendation_log;
+  :结果写入本地缓存（TTL 30 分钟）;
 endif
-:【系统】返回推荐商品列表与理由;
-:【用户】用户端展示"猜你喜欢"卡片;
+:返回 List<RecommendationVO>（截取前 limit 条）;
+:前端渲染「为您推荐」卡片与理由标签;
 stop
+
+legend right
+  <b>旁路说明</b>
+  用户订单完成、售后状态变更时调用 evictUser(userId)
+  主动清除该用户全部缓存，下次请求重新走「缓存未命中」分支。
+end legend
+
 @enduml

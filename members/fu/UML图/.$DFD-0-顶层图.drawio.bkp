@@ -1,0 +1,43 @@
+<mxfile host="Electron" agent="Claude">
+  <diagram id="dfd0-top" name="DFD-0-顶层图">
+    <mxGraphModel dx="1201" dy="828" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="900" pageHeight="540" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;align=center;verticalAlign=middle;fontSize=17;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" value="0 层（顶层）数据流图 —— 水果交易智能管理系统" vertex="1">
+          <mxGeometry height="36" width="700" x="100" y="16" as="geometry" />
+        </mxCell>
+        <mxCell id="u" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;fontColor=#7A4A00;fontFamily=Microsoft YaHei;" value="用户&lt;br&gt;（消费者）" vertex="1">
+          <mxGeometry height="70" width="150" x="70" y="230" as="geometry" />
+        </mxCell>
+        <mxCell id="m" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;fontColor=#7A4A00;fontFamily=Microsoft YaHei;" value="商家" vertex="1">
+          <mxGeometry height="60" width="130" x="415" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="a" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#FFE6CC;strokeColor=#D79B00;fontSize=13;fontStyle=1;fontColor=#7A4A00;fontFamily=Microsoft YaHei;" value="平台管理员" vertex="1">
+          <mxGeometry height="60" width="130" x="415" y="440" as="geometry" />
+        </mxCell>
+        <mxCell id="sys" parent="1" style="ellipse;whiteSpace=wrap;html=1;fillColor=#EAF3FB;strokeColor=#3C7DBF;fontSize=14;fontStyle=1;fontColor=#1F3B5B;fontFamily=Microsoft YaHei;" value="0&lt;br&gt;水果交易&lt;br&gt;智能管理系统" vertex="1">
+          <mxGeometry height="130" width="240" x="360" y="200" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" edge="1" parent="1" source="u" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=1;exitY=0.35;exitDx=0;exitDy=0;entryX=0;entryY=0.3;entryDx=0;entryDy=0;" target="sys" value="注册登录、浏览搜索、购物车&lt;br&gt;下单支付、售后申请、推荐请求">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e2" edge="1" parent="1" source="sys" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0;exitY=0.72;exitDx=0;exitDy=0;entryX=1;entryY=0.7;entryDx=0;entryDy=0;" target="u" value="商品与推荐清单、订单与物流状态&lt;br&gt;售后处理结果、推荐理由">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e3" edge="1" parent="1" source="sys" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.78;exitY=0;exitDx=0;exitDy=0;entryX=0.78;entryY=1;entryDx=0;entryDy=0;" target="m" value="库存与临期预警、待处理订单&lt;br&gt;销售报表">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e4" edge="1" parent="1" source="m" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.3;exitY=1;exitDx=0;exitDy=0;entryX=0.3;entryY=0;entryDx=0;entryDy=0;" target="sys" value="商品与图片资料、库存数据&lt;br&gt;发货信息、售后处理结果">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e5" edge="1" parent="1" source="sys" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.78;exitY=1;exitDx=0;exitDy=0;entryX=0.78;entryY=0;entryDx=0;entryDy=0;" target="a" value="待审商家与投诉列表&lt;br&gt;平台数据总览">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e6" edge="1" parent="1" source="a" style="endArrow=open;endSize=9;html=1;rounded=0;strokeColor=#4A6478;strokeWidth=1.4;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.3;exitY=0;exitDx=0;exitDy=0;entryX=0.3;entryY=1;entryDx=0;entryDy=0;" target="sys" value="商家资质审核、用户账号管理&lt;br&gt;投诉处理指令">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

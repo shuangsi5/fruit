@@ -1,0 +1,55 @@
+@startuml
+' 图名：水果交易智能管理系统 0 层（顶层）数据流图
+' 撰写成员：付磊杰
+' 版本：v1.0（新增：按实验要求补齐 0 层顶层图，作为 1、2 层图的父图）
+' 说明：矩形为外部实体，椭圆为加工，二者之间的有向边为数据流（不画控制流）
+
+title <size:18><b>0 层（顶层）数据流图</b></size>\n<size:12>水果交易智能管理系统</size>
+
+left to right direction
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam nodesep 30
+skinparam ranksep 70
+skinparam usecase {
+  BackgroundColor #DAE8FC
+  BorderColor #6C8EBF
+  FontColor #1F3B5B
+  FontSize 15
+  BorderThickness 1.5
+}
+skinparam rectangle {
+  BackgroundColor #FFE6CC
+  BorderColor #D79B00
+  FontColor #7A4A00
+  FontSize 14
+  BorderThickness 1.2
+}
+skinparam note {
+  BackgroundColor #FFFDE7
+  BorderColor #C9B037
+  FontSize 11
+}
+
+rectangle "用户\n（消费者）" as U
+rectangle "商家" as M
+rectangle "平台管理员" as A
+
+usecase "0\n水果交易\n智能管理系统" as SYS
+
+U --> SYS : 注册登录、浏览搜索、购物车\n下单支付、售后申请、推荐请求
+SYS --> U : 商品与推荐清单、订单与物流状态\n售后处理结果、推荐理由
+
+SYS --> M : 库存与临期预警、待处理订单\n销售报表
+M --> SYS : 商品与图片资料、库存数据\n发货信息、售后处理结果
+
+SYS --> A : 待审商家与投诉列表\n平台数据总览
+A --> SYS : 商家资质审核、用户账号管理\n投诉处理指令
+
+legend bottom
+  <b>图例</b>　矩形 = 外部实体；椭圆 = 加工（编号 0 表示整个系统）；有向边 = 数据流
+  平衡说明：本图 3 个外部实体的输入/输出数据，可与 1 层图 P1~P4 的外部数据流一一对应。
+endlegend
+
+@enduml
