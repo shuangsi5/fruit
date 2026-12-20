@@ -16,6 +16,7 @@ import com.fruittrade.mapper.InventoryMapper;
 import com.fruittrade.mapper.ProductImageMapper;
 import com.fruittrade.mapper.ProductMapper;
 import com.fruittrade.service.CartService;
+import com.fruittrade.service.FlashSaleService;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -35,13 +36,15 @@ public class CartServiceImpl implements CartService {
     private final ProductMapper productMapper;
     private final InventoryMapper inventoryMapper;
     private final ProductImageMapper productImageMapper;
+    private final FlashSaleService flashSaleService;
 
     public CartServiceImpl(CartMapper cartMapper, ProductMapper productMapper, InventoryMapper inventoryMapper,
-                           ProductImageMapper productImageMapper) {
+                           ProductImageMapper productImageMapper, FlashSaleService flashSaleService) {
         this.cartMapper = cartMapper;
         this.productMapper = productMapper;
         this.inventoryMapper = inventoryMapper;
         this.productImageMapper = productImageMapper;
+        this.flashSaleService = flashSaleService;
     }
 
     @Override
@@ -61,7 +64,9 @@ public class CartServiceImpl implements CartService {
             if (p != null) {
                 vo.setProductName(p.getName());
                 vo.setMainImage(mainImage(p.getId()));
-                BigDecimal price = p.getPrice() == null ? BigDecimal.ZERO : p.getPrice();
+                BigDecimal base = p.getPrice() == null ? BigDecimal.ZERO : p.getPrice();
+                // 购物车展示价与结算价一致：临期特卖取折后价
+                BigDecimal price = flashSaleService.effectivePrice(p.getId(), base);
                 vo.setPrice(price);
                 vo.setSubtotal(price.multiply(BigDecimal.valueOf(cart.getQuantity())));
             }

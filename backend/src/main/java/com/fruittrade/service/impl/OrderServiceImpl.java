@@ -15,6 +15,7 @@ import com.fruittrade.domain.entity.*;
 import com.fruittrade.domain.vo.*;
 import com.fruittrade.engine.OrderStateMachine;
 import com.fruittrade.mapper.*;
+import com.fruittrade.service.FlashSaleService;
 import com.fruittrade.service.NumberGen;
 import com.fruittrade.service.OrderService;
 import lombok.extern.slf4j.Slf4j;
@@ -45,6 +46,7 @@ public class OrderServiceImpl implements OrderService {
     private final LogisticsMapper logisticsMapper;
     private final MerchantMapper merchantMapper;
     private final ProductImageMapper productImageMapper;
+    private final FlashSaleService flashSaleService;
     private final ObjectMapper objectMapper;
 
     @Value("${business.order-timeout-minutes:30}")
@@ -55,7 +57,7 @@ public class OrderServiceImpl implements OrderService {
                             InventoryLogMapper inventoryLogMapper, AddressMapper addressMapper,
                             PaymentRecordMapper paymentRecordMapper, LogisticsMapper logisticsMapper,
                             MerchantMapper merchantMapper, ProductImageMapper productImageMapper,
-                            ObjectMapper objectMapper) {
+                            FlashSaleService flashSaleService, ObjectMapper objectMapper) {
         this.ordersMapper = ordersMapper;
         this.orderItemMapper = orderItemMapper;
         this.productMapper = productMapper;
@@ -66,6 +68,7 @@ public class OrderServiceImpl implements OrderService {
        this.logisticsMapper = logisticsMapper;
         this.merchantMapper = merchantMapper;
         this.productImageMapper = productImageMapper;
+        this.flashSaleService = flashSaleService;
         this.objectMapper = objectMapper;
     }
 
@@ -80,6 +83,7 @@ public class OrderServiceImpl implements OrderService {
         // 服务端按 price * qty 重算金额，忽略前端任何金额字段
         BigDecimal total = BigDecimal.ZERO;
         List<Product> products = new ArrayList<>();
+        Map<Long, BigDecimal> priceMap = new HashMap<>();
         Long merchantId = null;
         for (OrderItemDTO item : dto.getItems()) {
             Product p = productMapper.selectById(item.getProductId());
@@ -93,7 +97,10 @@ public class OrderServiceImpl implements OrderService {
             if (merchantId == null) {
                 merchantId = p.getMerchantId();
             }
-            total = total.add(p.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
+            // 临期特卖折后价结算（服务端重算，忽略前端传入金额）
+            BigDecimal unitPrice = flashSaleService.effectivePrice(p.getId(), p.getPrice());
+            priceMap.put(p.getId(), unitPrice);
+            total = total.add(unitPrice.multiply(BigDecimal.valueOf(item.getQuantity())));
             products.add(p);
         }
 
@@ -123,9 +130,10 @@ public class OrderServiceImpl implements OrderService {
             oi.setProductId(p.getId());
             oi.setProductName(p.getName());
             oi.setProductImage(mainImage(p.getId()));
-            oi.setPrice(p.getPrice());
+            BigDecimal unitPrice = priceMap.getOrDefault(p.getId(), p.getPrice());
+            oi.setPrice(unitPrice);
             oi.setQuantity(item.getQuantity());
-            oi.setSubtotal(p.getPrice().multiply(BigDecimal.valueOf(item.getQuantity())));
+            oi.setSubtotal(unitPrice.multiply(BigDecimal.valueOf(item.getQuantity())));
             oi.setDeleted(0);
             orderItemMapper.insert(oi);
             lockStock(p.getId(), merchantId, item.getQuantity(), order.getId(), userId);

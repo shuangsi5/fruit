@@ -14,10 +14,11 @@
         <h1 class="detail-name">{{ product.name }}</h1>
         <p class="detail-subtitle">{{ product.subtitle || '新鲜优质水果，产地直发' }}</p>
 
-        <div class="detail-pricing">
+          <div class="detail-pricing">
           <div class="price-line">
-            <span class="price big">{{ formatMoney(product.price) }}</span>
+            <span class="price big" :class="{ 'price-sale': product.flashSalePrice != null }">{{ formatMoney(displayPrice) }}</span>
             <span v-if="product.originalPrice" class="price-original">{{ formatMoney(product.originalPrice) }}</span>
+            <span v-if="product.flashSalePrice != null" class="flash-badge">临期特卖 {{ discountPercent }}折</span>
           </div>
           <div class="price-meta">
             <span>单位：{{ product.unit || '斤' }}</span>
@@ -39,6 +40,14 @@
           </div>
           <div class="attr-row"><span class="attr-label">库存</span><span :class="{ 'text-danger': product.stock <= 0 }">{{ product.stock }} {{ product.unit || '斤' }}</span></div>
           <div class="attr-row"><span class="attr-label">商家</span><span>{{ product.merchantName || '官方优选' }}</span></div>
+          <div class="freshness-wrap">
+            <FreshnessBar
+              :remaining-days="product.remainingDays"
+              :freshness-percent="product.freshnessPercent"
+              :production-date="product.productionDate"
+              :shelf-life-days="product.shelfLifeDays"
+            />
+          </div>
         </div>
 
         <div class="detail-desc">
@@ -83,6 +92,7 @@ import { formatMoney, formatDate, today } from '../../utils/format'
 import { notifySuccess } from '../../utils/request'
 import ProductCard from '../../components/ProductCard.vue'
 import EmptyState from '../../components/EmptyState.vue'
+import FreshnessBar from '../../components/FreshnessBar.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -92,6 +102,11 @@ const related = ref([])
 const quantity = ref(1)
 
 const mainImage = computed(() => product.value.mainImage || '')
+const displayPrice = computed(() => product.value.flashSalePrice != null ? product.value.flashSalePrice : product.value.price)
+const discountPercent = computed(() => {
+  if (product.value.flashSalePrice == null || !product.value.price) return 0
+  return Math.round(product.value.flashSalePrice / product.value.price * 100)
+})
 const remainingDays = computed(() => {
   if (!product.value.productionDate || !product.value.shelfLifeDays) return -1
   const start = new Date(product.value.productionDate)
@@ -197,6 +212,22 @@ onMounted(loadData)
   margin-top: 8px;
   font-size: 13px;
   color: var(--text-secondary);
+}
+.flash-badge {
+  display: inline-block;
+  background: #e07b39;
+  color: #fff;
+  font-size: 12px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  margin-left: 8px;
+}
+.price-sale { color: #e07b39; }
+.freshness-wrap {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: var(--primary-light, #f5faf6);
+  border-radius: 8px;
 }
 .detail-attributes {
   border-top: 1px solid var(--border);

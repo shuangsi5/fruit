@@ -54,6 +54,7 @@ public class SecurityConfig {
                                 "/api/products",
                                 "/api/products/*",
                                 "/api/products/*/related",
+                                "/api/flash-sales",
                                 "/error"
                         ).permitAll()
                         // 管理端

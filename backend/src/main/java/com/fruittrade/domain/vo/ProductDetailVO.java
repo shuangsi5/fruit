@@ -30,4 +30,9 @@ public class ProductDetailVO {
     private String categoryName;
     private List<ImageVO> images;
     private Integer stock;
+    /** 新鲜度进度条 */
+    private Integer remainingDays;
+    private Integer freshnessPercent;
+    private Long flashSaleId;
+    private BigDecimal flashSalePrice;
 }

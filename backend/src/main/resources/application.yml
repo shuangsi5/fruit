@@ -61,8 +61,19 @@ recommendation:
 warning:
   expiring-thresholds: 30,7,3
   loss-risk-thresholds: 0.2,0.4,0.7
+  sales-window-days: 7        # 损耗预测所用的真实销量窗口
   scan-cron: "0 0 2 * * ?"
   enabled: true
+
+# Repurchase reminder configuration
+repurchase:
+  default-cycle-days: 14
+
+# Flash sale configuration
+flash-sale:
+  auto-generate: true
+  generate-cron: "0 30 2 * * ?"
+  duration-hours: 24
 
 # Business constants
 business:

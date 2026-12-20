@@ -9,6 +9,8 @@ import com.fruittrade.common.PageResult;
 import com.fruittrade.domain.dto.ProductSaveDTO;
 import com.fruittrade.domain.entity.*;
 import com.fruittrade.domain.vo.*;
+import com.fruittrade.engine.FreshnessCalculator;
+import com.fruittrade.engine.SearchAliases;
 import com.fruittrade.engine.RecommendData;
 import com.fruittrade.engine.RecommendItem;
 import com.fruittrade.engine.HybridRecommendationEngine;
@@ -35,16 +37,22 @@ public class ProductServiceImpl implements ProductService {
     private final MerchantMapper merchantMapper;
     private final CategoryMapper categoryMapper;
     private final HybridRecommendationEngine recommendationEngine;
+    private final FreshnessCalculator freshnessCalculator;
+    private final com.fruittrade.mapper.FlashSaleMapper flashSaleMapper;
 
     public ProductServiceImpl(ProductMapper productMapper, ProductImageMapper productImageMapper,
                               InventoryMapper inventoryMapper, MerchantMapper merchantMapper,
-                              CategoryMapper categoryMapper, HybridRecommendationEngine recommendationEngine) {
+                              CategoryMapper categoryMapper, HybridRecommendationEngine recommendationEngine,
+                              FreshnessCalculator freshnessCalculator,
+                              com.fruittrade.mapper.FlashSaleMapper flashSaleMapper) {
         this.productMapper = productMapper;
         this.productImageMapper = productImageMapper;
         this.inventoryMapper = inventoryMapper;
         this.merchantMapper = merchantMapper;
         this.categoryMapper = categoryMapper;
         this.recommendationEngine = recommendationEngine;
+        this.freshnessCalculator = freshnessCalculator;
+        this.flashSaleMapper = flashSaleMapper;
     }
 
     @Override
@@ -61,7 +69,7 @@ public class ProductServiceImpl implements ProductService {
             q.eq(Product::getMerchantId, merchantId);
         }
         if (keyword != null && !keyword.isBlank()) {
-            q.like(Product::getName, keyword);
+            applyKeyword(q, keyword);
         }
         if (minPrice != null) {
             q.ge(Product::getPrice, minPrice);
@@ -119,6 +127,7 @@ public class ProductServiceImpl implements ProductService {
                         .eq(Inventory::getDeleted, 0)
                         .last("limit 1"));
         vo.setStock(inv == null ? 0 : inv.getStock());
+        applyDetailFreshness(vo, p);
         return vo;
     }
 
@@ -226,6 +235,24 @@ public class ProductServiceImpl implements ProductService {
                 .collect(Collectors.toList());
     }
 
+    /**
+     * 搜索别名容错：把口语化叫法映射到商品名中的标准词，OR 匹配。
+     * 例如「车厘子↔樱桃」「奇异果↔猕猴桃」「凤梨↔菠萝」。
+     */
+    private void applyKeyword(LambdaQueryWrapper<Product> q, String keyword) {
+        String kw = keyword.trim();
+        List<String> terms = SearchAliases.expand(kw);
+        q.and(wrapper -> {
+            for (int i = 0; i < terms.size(); i++) {
+                if (i == 0) {
+                    wrapper.like(Product::getName, terms.get(i));
+                } else {
+                    wrapper.or().like(Product::getName, terms.get(i));
+                }
+            }
+        });
+    }
+
     private void applySave(Product p, ProductSaveDTO dto) {
         p.setCategoryId(dto.getCategoryId());
         p.setName(dto.getName());
@@ -264,7 +291,48 @@ public class ProductServiceImpl implements ProductService {
                         .eq(Inventory::getDeleted, 0)
                         .last("limit 1"));
         vo.setStock(inv == null ? 0 : inv.getStock());
+        applyFreshness(vo, p);
         return vo;
+    }
+
+    /** 填充新鲜度进度条数据与进行中的特卖价。 */
+    private void applyFreshness(ProductVO vo, Product p) {
+        vo.setProductionDate(p.getProductionDate());
+        vo.setShelfLifeDays(p.getShelfLifeDays());
+        int remaining = freshnessCalculator.remainingDays(p.getProductionDate(), p.getShelfLifeDays(), LocalDate.now());
+        vo.setRemainingDays(remaining);
+        vo.setFreshnessPercent(freshnessCalculator.freshnessPercent(p.getProductionDate(), p.getShelfLifeDays(), LocalDate.now()));
+        com.fruittrade.domain.entity.FlashSale fs = flashSaleMapper.selectOne(
+                new LambdaQueryWrapper<com.fruittrade.domain.entity.FlashSale>()
+                        .eq(com.fruittrade.domain.entity.FlashSale::getProductId, p.getId())
+                        .eq(com.fruittrade.domain.entity.FlashSale::getStatus, 1)
+                        .eq(com.fruittrade.domain.entity.FlashSale::getDeleted, 0)
+                        .orderByDesc(com.fruittrade.domain.entity.FlashSale::getId)
+                        .last("limit 1"));
+        if (fs != null && fs.getSalePrice() != null
+                && (fs.getEndTime() == null || !fs.getEndTime().isBefore(java.time.LocalDateTime.now()))) {
+            vo.setFlashSaleId(fs.getId());
+            vo.setFlashSalePrice(fs.getSalePrice());
+        }
+    }
+
+    /** 填充商品详情的新鲜度数据（复用列表 VO 的计算结果）。 */
+    private void applyDetailFreshness(ProductDetailVO vo, Product p) {
+        int remaining = freshnessCalculator.remainingDays(p.getProductionDate(), p.getShelfLifeDays(), LocalDate.now());
+        vo.setRemainingDays(remaining);
+        vo.setFreshnessPercent(freshnessCalculator.freshnessPercent(p.getProductionDate(), p.getShelfLifeDays(), LocalDate.now()));
+        com.fruittrade.domain.entity.FlashSale fs = flashSaleMapper.selectOne(
+                new LambdaQueryWrapper<com.fruittrade.domain.entity.FlashSale>()
+                        .eq(com.fruittrade.domain.entity.FlashSale::getProductId, p.getId())
+                        .eq(com.fruittrade.domain.entity.FlashSale::getStatus, 1)
+                        .eq(com.fruittrade.domain.entity.FlashSale::getDeleted, 0)
+                        .orderByDesc(com.fruittrade.domain.entity.FlashSale::getId)
+                        .last("limit 1"));
+        if (fs != null && fs.getSalePrice() != null
+                && (fs.getEndTime() == null || !fs.getEndTime().isBefore(java.time.LocalDateTime.now()))) {
+            vo.setFlashSaleId(fs.getId());
+            vo.setFlashSalePrice(fs.getSalePrice());
+        }
     }
 
     private List<ImageVO> imagesOf(Long productId) {
