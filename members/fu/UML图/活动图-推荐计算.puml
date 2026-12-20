@@ -59,10 +59,4 @@ endif
 :前端渲染「为您推荐」卡片与理由标签;
 stop
 
-legend right
-  <b>旁路说明</b>
-  用户订单完成、售后状态变更时调用 evictUser(userId)
-  主动清除该用户全部缓存，下次请求重新走「缓存未命中」分支。
-end legend
-
 @enduml

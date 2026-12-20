@@ -95,9 +95,6 @@
         <mxCell id="stop_dot" value="" style="ellipse;html=1;fillColor=#2F5D8A;strokeColor=#2F5D8A;" vertex="1" parent="1">
           <mxGeometry x="460" y="1840" width="20" height="20" as="geometry"/>
         </mxCell>
-        <mxCell id="note1" value="&lt;b&gt;旁路说明&lt;/b&gt;&lt;br&gt;用户订单完成、售后状态变更时调用 evictUser(userId)，主动清除该用户全部缓存，下次请求重新走「缓存未命中」分支。" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=middle;spacingLeft=8;fillColor=#FFFDE7;strokeColor=#C9B037;fontSize=11;fontColor=#333333;fontFamily=Microsoft YaHei;" vertex="1" parent="1">
-          <mxGeometry x="780" y="1560" width="300" height="96" as="geometry"/>
-        </mxCell>
         <mxCell id="e1" value="" style="endArrow=block;endSize=8;html=1;rounded=0;strokeColor=#33506B;strokeWidth=1.2;fontSize=11;fontColor=#33506B;labelBackgroundColor=#FFFFFF;fontFamily=Microsoft YaHei;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="start" target="a0">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>

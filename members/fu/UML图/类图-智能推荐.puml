@@ -1,0 +1,135 @@
+@startuml
+' ============================================================
+' 图名：智能推荐模块类图（DF-3 智能推荐数据流）
+' 系统：水果交易智能管理系统    撰写：付磊杰
+' 依据：backend/src/main/java/com/fruittrade/{controller,service,engine,domain,mapper}
+' 关系约定：实线箭头=单向关联（持有引用）；虚线箭头=依赖；虚线+空心三角=实现
+' ============================================================
+title
+  <size:16><b>智能推荐模块类图</b></size>
+end title
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam classAttributeIconSize 0
+skinparam ArrowColor #47637C
+skinparam ArrowFontColor #33506B
+skinparam ArrowFontSize 10
+skinparam nodesep 16
+skinparam ranksep 20
+skinparam class {
+  BackgroundColor #F2F8FD
+  BorderColor #3C7DBF
+  FontColor #1B3852
+  FontSize 12
+  AttributeFontColor #24425F
+  AttributeFontSize 11
+  StereotypeFontSize 9
+  HeaderBackgroundColor #D8E8F7
+}
+skinparam package {
+  BackgroundColor #FCFDFF
+  BorderColor #9DB9D2
+  FontColor #2C4A66
+  FontSize 11
+}
+
+package "controller  表现层" {
+  class UserFeatureController {
+    - service : RecommendationService
+    + recommendations(scene, limit)
+  }
+}
+
+package "service  应用服务层" {
+  interface RecommendationService {
+    + recommend(userId, scene, limit)
+  }
+  class RecommendationServiceImpl {
+    - cache : ConcurrentHashMap
+    - cacheTtlMinutes : long
+    - purchaseWindowDays : int
+    - engine : HybridRecommendationEngine
+    - logMapper : RecommendationLogMapper
+    + recommend(userId, scene, limit)
+    + evictUser(userId)
+    - loadData() : RecommendData
+    - toVO(item) : RecommendationVO
+  }
+}
+
+package "engine  推荐计算内核" {
+  class HybridRecommendationEngine {
+    - weightFrequency / weightCf / weightHot
+    - topK : int = 20
+    + recommend(data, userId, scene, limit)
+    + hotFallback(data, excluded, limit)
+    + cosineSimilarity(u, v) : double
+    + frequencyScore(count, max)
+    + hotScore(sales, max) : double
+    - computeCf(data, userId, cands)
+    - buildReason(f, c, h, hit)
+  }
+  class RecommendData {
+    - userProductCounts : Map
+    - hotSales : Map
+    - candidateNames : Map
+    + addPurchase(userId, productId, n)
+    + addCandidate(productId, name)
+    + candidateIds() : List
+    + empty() : RecommendData
+  }
+  class RecommendItem {
+    - productId : Long
+    - productName : String
+    - score : double
+    - algorithm : String
+    - reason : String
+  }
+}
+
+package "domain  领域对象" {
+  class RecommendationVO {
+    - productId : Long
+    - productName : String
+    - mainImage : String
+    - price : BigDecimal
+    - score : BigDecimal
+    - algorithm : String
+    - reason : String
+  }
+  class RecommendationLog {
+    - id : Long
+    - userId : Long
+    - productId : Long
+    - score : BigDecimal
+    - source : String
+    - scene : String
+    - createTime : LocalDateTime
+  }
+}
+
+package "mapper  数据访问层" {
+  interface RecommendationLogMapper {
+    + insert(entity) : int
+    + delete(wrapper) : int
+    + selectList(wrapper)
+  }
+  interface "订单/商品/库存\n5 个 Mapper" as OrderMappers {
+    + selectList(wrapper)
+  }
+}
+
+UserFeatureController ..> RecommendationService : «use»
+RecommendationServiceImpl ..|> RecommendationService
+RecommendationServiceImpl --> HybridRecommendationEngine : engine
+RecommendationServiceImpl ..> RecommendationLogMapper : «use»
+RecommendationServiceImpl ..> OrderMappers : «use»
+RecommendationServiceImpl ..> RecommendData : «create»
+RecommendationServiceImpl ..> RecommendationVO : «create»
+HybridRecommendationEngine ..> RecommendData : «use»
+HybridRecommendationEngine ..> RecommendItem : «create»
+RecommendationLogMapper ..> RecommendationLog : «use»
+
+@enduml

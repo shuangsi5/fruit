@@ -1,0 +1,71 @@
+@startuml
+' ============================================================
+' 图名：系统部署图
+' 系统：水果交易智能管理系统    撰写：付磊杰
+' 依据：docs/02-系统设计/部署设计.md 与实际运行环境
+' 关系约定：实线箭头=物理通信连接；虚线箭头=可选连接
+' ============================================================
+title
+  <size:16><b>系统部署图</b></size>
+end title
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam ArrowColor #47637C
+skinparam ArrowFontSize 10
+skinparam nodesep 24
+skinparam ranksep 28
+skinparam node {
+  BackgroundColor #F2F8FD
+  BorderColor #3C7DBF
+  FontColor #1B3852
+  FontSize 12
+}
+skinparam artifact {
+  BackgroundColor #FFFFFF
+  BorderColor #7FA8CB
+  FontColor #24425F
+  FontSize 11
+}
+skinparam database {
+  BackgroundColor #FFF6DA
+  BorderColor #C9A227
+  FontColor #4A3B10
+  FontSize 11
+}
+skinparam component {
+  BackgroundColor #FFF6DA
+  BorderColor #C9A227
+  FontColor #4A3B10
+  FontSize 11
+}
+
+node "客户端  «device»\n浏览器（PC / 移动端）" as client {
+  artifact "Vue3 单页应用\nHomeView / ProductCard" as spa
+}
+
+node "Web 服务器  «executionEnvironment»\nNginx 1.20（80 / 443）" as web {
+  artifact "静态资源目录\n/dist" as staticres
+  artifact "反向代理规则\n/api → 127.0.0.1:8080" as proxy
+}
+
+node "应用服务器  «executionEnvironment»\nSpring Boot 3.2.5 / JDK 17（8080）" as app {
+  artifact "fruit-trade-backend.jar" as jar
+  component "推荐引擎\nHybridRecommendationEngine" as eng
+}
+
+node "数据库服务器  «device»\nMySQL 8.0（3306）" as dbs {
+  artifact "fruit_trade_db\n17 张表（含 recommendation_log）" as schema
+}
+
+node "缓存服务器（可选）  «device»\nRedis 6（6379）" as cache
+
+client --> web : «HTTPS / HTTP»
+web --> app : «HTTP /api»
+app --> dbs : «JDBC»
+app ..> cache : «RESP（可选）»
+
+@enduml

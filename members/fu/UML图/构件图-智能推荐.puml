@@ -1,0 +1,67 @@
+@startuml
+' ============================================================
+' 图名：智能推荐构件图
+' 系统：水果交易智能管理系统    撰写：付磊杰
+' 依据：backend 推荐模块实现 + frontend 推荐位组件
+' 关系约定：实线+圆球=构件提供的接口；虚线箭头=构件需用的接口（半圆插座）
+' ============================================================
+title
+  <size:16><b>智能推荐构件图</b></size>
+end title
+
+top to bottom direction
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam ArrowColor #47637C
+skinparam ArrowFontSize 10
+skinparam nodesep 30
+skinparam ranksep 34
+skinparam component {
+  BackgroundColor #F2F8FD
+  BorderColor #3C7DBF
+  FontColor #1B3852
+  FontSize 12
+}
+skinparam interface {
+  BackgroundColor #FFFFFF
+  BorderColor #3C7DBF
+  FontColor #1F3B5B
+  FontSize 11
+}
+skinparam database {
+  BackgroundColor #FFF6DA
+  BorderColor #C9A227
+  FontColor #4A3B10
+  FontSize 11
+}
+
+component "前端推荐位构件\nHomeView / ProductCard" as fe
+component "推荐接口构件\nUserFeatureController" as api
+component "推荐服务构件\nRecommendationServiceImpl" as svc
+component "推荐引擎构件\nHybridRecommendationEngine" as eng
+component "推荐日志构件\nRecommendationLogMapper" as repo
+component "订单商品查询构件\nOrdersMapper 等 5 个" as qry
+database "MySQL 8.0\nfruit_trade_db" as db
+
+interface "I查询" as IApi
+interface "I服务" as ISvc
+interface "I计算" as IEng
+interface "I日志" as ILog
+interface "I数据" as IQry
+
+fe ..> IApi
+api -up- IApi
+api ..> ISvc
+svc -up- ISvc
+svc ..> IEng
+eng - IEng
+svc ..> ILog
+repo - ILog
+svc ..> IQry
+qry - IQry
+repo ..> db
+qry ..> db
+
+@enduml

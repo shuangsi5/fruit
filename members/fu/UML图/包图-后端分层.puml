@@ -1,0 +1,58 @@
+@startuml
+' ============================================================
+' 图名：系统包图（后端分层与依赖）
+' 系统：水果交易智能管理系统    撰写：付磊杰
+' 依据：backend/src/main/java/com/fruittrade 实际包结构
+' 关系约定：虚线箭头=依赖关系，箭头由依赖方指向被依赖方
+' ============================================================
+title
+  <size:16><b>系统包图（后端分层与依赖）</b></size>
+end title
+
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName "Microsoft YaHei"
+skinparam shadowing false
+skinparam packageStyle rectangle
+skinparam ArrowColor #47637C
+skinparam ArrowFontSize 10
+skinparam nodesep 16
+skinparam ranksep 24
+skinparam package {
+  BackgroundColor #F2F8FD
+  BorderColor #3C7DBF
+  FontColor #1B3852
+  FontSize 12
+}
+
+package "com.fruittrade\n后端根包" {
+  package "controller\n11 个控制器"
+  package "service\n14 个服务接口"
+  package "service.impl\n14 个实现类" #FFF6DA
+  package "engine\n推荐与预警引擎" #FFF6DA
+  package "mapper\n17 个数据访问接口"
+  package "domain" {
+    package "entity\n17 个表实体"
+    package "dto\n15 个请求对象"
+    package "vo\n35 个响应对象"
+  }
+  package "security\nJWT 与鉴权"
+  package "config\n框架配置"
+  package "common\n公共响应与异常"
+  package "job\n2 个定时任务"
+}
+
+"controller\n11 个控制器" ..> "service\n14 个服务接口"
+"controller\n11 个控制器" ..> "vo\n35 个响应对象"
+"service\n14 个服务接口" ..> "vo\n35 个响应对象"
+"service\n14 个服务接口" ..> "dto\n15 个请求对象"
+"service.impl\n14 个实现类" ..> "engine\n推荐与预警引擎"
+"service.impl\n14 个实现类" ..> "mapper\n17 个数据访问接口"
+"service.impl\n14 个实现类" ..> "entity\n17 个表实体"
+"service.impl\n14 个实现类" ..> "vo\n35 个响应对象"
+"mapper\n17 个数据访问接口" ..> "entity\n17 个表实体"
+"security\nJWT 与鉴权" ..> "mapper\n17 个数据访问接口"
+"config\n框架配置" ..> "security\nJWT 与鉴权"
+"job\n2 个定时任务" ..> "service\n14 个服务接口"
+"controller\n11 个控制器" ..> "common\n公共响应与异常"
+
+@enduml
