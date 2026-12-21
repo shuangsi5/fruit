@@ -1,0 +1,106 @@
+<mxfile host="Electron" agent="WorkBuddy">
+  <diagram id="包图-平台治理" name="包图-平台治理">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1220" pageHeight="880" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="bd_fe" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;dashPattern=6 4;strokeColor=#8FA6BF;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="210" width="1160" x="20" y="20" as="geometry" />
+        </mxCell>
+        <mxCell id="bd_fe_lb" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#4B6584;fontStyle=1;" value="frontend/src（前端工程）" vertex="1">
+          <mxGeometry height="26" width="320" x="35" y="25" as="geometry" />
+        </mxCell>
+        <mxCell id="bd_be" parent="1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=none;dashed=1;dashPattern=6 4;strokeColor=#8FA6BF;strokeWidth=1.4;" value="" vertex="1">
+          <mxGeometry height="570" width="1160" x="20" y="260" as="geometry" />
+        </mxCell>
+        <mxCell id="bd_be_lb" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=13;fontColor=#4B6584;fontStyle=1;" value="com.fruittrade（后端工程）" vertex="1">
+          <mxGeometry height="26" width="340" x="35" y="265" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_router" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#DDE8F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="router（路由配置）" vertex="1">
+          <mxGeometry height="110" width="160" x="60" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_views" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#DDE8F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="views / admin（平台管理页面）" vertex="1">
+          <mxGeometry height="110" width="280" x="250" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_comp" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#DDE8F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="components（公共组件）" vertex="1">
+          <mxGeometry height="110" width="230" x="560" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_api" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#DDE8F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="api（接口封装）" vertex="1">
+          <mxGeometry height="110" width="180" x="830" y="90" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_job" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#E3EFDC;swimlaneFillColor=#F7FBF3;strokeColor=#5E7F53;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="job（定时任务）" vertex="1">
+          <mxGeometry height="110" width="160" x="20" y="310" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_ctrl" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#D3E4F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="controller（平台管理接口层）" vertex="1">
+          <mxGeometry height="120" width="300" x="220" y="300" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_svc" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#DDE8F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="service（业务逻辑层）" vertex="1">
+          <mxGeometry height="170" width="360" x="80" y="470" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_impl" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;collapsible=0;rounded=0;fillColor=#D3E4F6;swimlaneFillColor=#F7FAFD;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="&lt;b&gt;impl（业务实现）&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px;font-weight:normal' color='#7B8794'&gt;*ServiceImpl 实现类&lt;/font&gt;" vertex="1">
+          <mxGeometry height="84" width="180" x="240" y="538" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_domain" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#D8E6F6;swimlaneFillColor=#FAFCFF;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="domain（领域模型与数据访问）" vertex="1">
+          <mxGeometry height="250" width="560" x="560" y="480" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_vo" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;collapsible=0;rounded=0;fillColor=#E3ECF7;swimlaneFillColor=#FFFFFF;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="vo（视图对象）" vertex="1">
+          <mxGeometry height="80" width="230" x="590" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_vo_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#7B8794;" value="MerchantVO 等页面展示对象" vertex="1">
+          <mxGeometry height="22" width="230" x="590" y="553" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_dto" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;collapsible=0;rounded=0;fillColor=#E3ECF7;swimlaneFillColor=#FFFFFF;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="dto（传输对象）" vertex="1">
+          <mxGeometry height="80" width="230" x="845" y="515" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_dto_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#7B8794;" value="AuditDTO 等接口入参对象" vertex="1">
+          <mxGeometry height="22" width="230" x="845" y="553" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_entity" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;collapsible=0;rounded=0;fillColor=#E3ECF7;swimlaneFillColor=#FFFFFF;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="entity（数据库实体）" vertex="1">
+          <mxGeometry height="80" width="230" x="590" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_entity_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#7B8794;" value="Merchant 等表映射实体" vertex="1">
+          <mxGeometry height="22" width="230" x="590" y="663" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_mapper" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=24;horizontal=1;collapsible=0;rounded=0;fillColor=#E3ECF7;swimlaneFillColor=#FFFFFF;strokeColor=#3E5F8A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="mapper（数据访问接口）" vertex="1">
+          <mxGeometry height="80" width="230" x="845" y="625" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_mapper_c" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#7B8794;" value="*Mapper 接口（MyBatis）" vertex="1">
+          <mxGeometry height="22" width="230" x="845" y="663" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_sec" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#E5E5E5;swimlaneFillColor=#F7F7F7;strokeColor=#7A7A7A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="security（安全鉴权）" vertex="1">
+          <mxGeometry height="100" width="190" x="40" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="pk_cfg" parent="1" style="swimlane;whiteSpace=wrap;html=1;startSize=28;horizontal=1;collapsible=0;rounded=0;fillColor=#E5E5E5;swimlaneFillColor=#F7F7F7;strokeColor=#7A7A7A;strokeWidth=1.4;fontSize=11;fontStyle=1;fontColor=#17365D;" value="config（全局配置）" vertex="1">
+          <mxGeometry height="100" width="180" x="260" y="710" as="geometry" />
+        </mxCell>
+        <mxCell id="e1" parent="1" style="edgeStyle=none;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1" source="pk_router" target="pk_views">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e2" parent="1" style="edgeStyle=none;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1" source="pk_views" target="pk_comp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e3" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;fontSize=11;fontColor=#6B7280;exitX=0.75;exitY=0;entryX=0.5556;entryY=0;" value="" edge="1" source="pk_views" target="pk_api">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="460" y="66" /><mxPoint x="930" y="66" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e4" parent="1" style="edgeStyle=none;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;exitX=0.5333;exitY=1;entryX=0.8333;entryY=0;" value="" edge="1" source="pk_ctrl" target="pk_svc">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e5" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;fontSize=11;fontColor=#6B7280;exitX=0.8667;exitY=1;entryX=0.7857;entryY=0;" value="" edge="1" source="pk_ctrl" target="pk_domain">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="480" y="450" /><mxPoint x="1000" y="450" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e6" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;fontSize=11;fontColor=#6B7280;exitX=0.625;exitY=1;entryX=0.3889;entryY=0;" value="" edge="1" source="pk_job" target="pk_svc">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="120" y="447" /><mxPoint x="220" y="447" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="e7" parent="1" style="edgeStyle=none;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.3;" value="" edge="1" source="pk_svc" target="pk_domain">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="e8" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#4B5B70;strokeWidth=1.4;fontSize=11;fontColor=#6B7280;exitX=0.4444;exitY=1;entryX=0.6;entryY=0;" value="" edge="1" source="pk_api" target="pk_ctrl">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="910" y="240" /><mxPoint x="400" y="240" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="lb_http" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#6B7280;" value="«HTTP» /api/admin（平台管理接口路径）" vertex="1">
+          <mxGeometry height="22" width="300" x="500" y="246" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

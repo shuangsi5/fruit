@@ -1,0 +1,349 @@
+<mxfile host="Electron" agent="WorkBuddy">
+  <diagram id="类图-平台治理" name="类图-平台治理">
+    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1400" pageHeight="1140" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="k_ctrl" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#DCE9F7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;AdminController&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;平台管理接口（商家审核·用户账号·投诉·总览）&lt;/font&gt;" vertex="1">
+          <mxGeometry height="186" width="420" x="20" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c1" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+merchants(auditStatus, keyword, page)  分页查询商家" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c2" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+auditMerchant(id, auditDTO)  审核商家资质" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c3" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+merchantAuditRecords(id)  查询审核记录" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c4" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+users(role, status, keyword)  查询用户列表" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c5" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+updateUserStatus(id, statusDTO)  启用/禁用账号" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c6" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+complaints(status, type)  查询投诉列表" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c7" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+handleComplaint(id, auditDTO)  处理投诉" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_c8" parent="k_ctrl" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+overview(days)  平台数据总览" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_as" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#DCE9F7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;AdminAfterSaleController&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;平台售后介入与裁决接口&lt;/font&gt;" vertex="1">
+          <mxGeometry height="186" width="400" x="470" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_as_c1" parent="k_ctrl_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+list(status, overdueOnly, keyword)  查询售后单" vertex="1">
+          <mxGeometry y="42" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_as_c2" parent="k_ctrl_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+timeoutConfig()  查询超时配置" vertex="1">
+          <mxGeometry y="60" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_as_c3" parent="k_ctrl_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+intervene(id, remark)  平台介入" vertex="1">
+          <mxGeometry y="78" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_as_c4" parent="k_ctrl_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+arbitrate(id, auditDTO)  平台裁决" vertex="1">
+          <mxGeometry y="96" width="400" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_rp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#DCE9F7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;AdminReportController&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;平台销售报表接口&lt;/font&gt;" vertex="1">
+          <mxGeometry height="186" width="440" x="900" y="40" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ctrl_rp_c1" parent="k_ctrl_rp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+sales(startDate, endDate, granularity)  按日/周/月统计" vertex="1">
+          <mxGeometry y="42" width="440" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_mer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=58;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E7EEF7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;font style='font-size:10px;font-weight:normal' color='#6B7280'&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;MerchantService&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;商家资质审核服务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="256" x="30" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_mer_c1" parent="k_svc_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+list(auditStatus, keyword, page)" vertex="1">
+          <mxGeometry y="58" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_mer_c2" parent="k_svc_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+audit(id, auditDTO)" vertex="1">
+          <mxGeometry y="76" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_mer_c3" parent="k_svc_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+auditRecords(merchantId)" vertex="1">
+          <mxGeometry y="94" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_usr" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=58;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E7EEF7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;font style='font-size:10px;font-weight:normal' color='#6B7280'&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;UserService&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;用户账号管理服务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="256" x="301" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_usr_c1" parent="k_svc_usr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+list(role, status, keyword)" vertex="1">
+          <mxGeometry y="58" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_usr_c2" parent="k_svc_usr" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+updateStatus(id, status)" vertex="1">
+          <mxGeometry y="76" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_cmp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=58;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E7EEF7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;font style='font-size:10px;font-weight:normal' color='#6B7280'&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;ComplaintService&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;投诉处理服务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="256" x="572" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_cmp_c1" parent="k_svc_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+list(status, type, page)" vertex="1">
+          <mxGeometry y="58" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_cmp_c2" parent="k_svc_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+handle(id, auditDTO)" vertex="1">
+          <mxGeometry y="76" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=58;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E7EEF7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;font style='font-size:10px;font-weight:normal' color='#6B7280'&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;AdminAfterSaleService&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;平台售后介入服务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="256" x="843" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as_c1" parent="k_svc_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+list(status, overdue, keyword)" vertex="1">
+          <mxGeometry y="58" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as_c2" parent="k_svc_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+timeoutConfig()" vertex="1">
+          <mxGeometry y="76" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as_c3" parent="k_svc_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+intervene(id, remark)" vertex="1">
+          <mxGeometry y="94" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as_c4" parent="k_svc_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+arbitrate(id, auditDTO)" vertex="1">
+          <mxGeometry y="112" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_as_c5" parent="k_svc_as" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+markTimeoutCases()" vertex="1">
+          <mxGeometry y="130" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_rp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=58;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E7EEF7;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;font style='font-size:10px;font-weight:normal' color='#6B7280'&gt;«interface»&lt;/font&gt;&lt;br&gt;&lt;b&gt;ReportService&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;总览与报表服务&lt;/font&gt;" vertex="1">
+          <mxGeometry height="150" width="256" x="1114" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_rp_c1" parent="k_svc_rp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+overview(days)" vertex="1">
+          <mxGeometry y="58" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_svc_rp_c2" parent="k_svc_rp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10;fontColor=#1F2937;" value="+platformSales(startDate, endDate, granularity)" vertex="1">
+          <mxGeometry y="76" width="256" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="d1" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.15;exitY=1;entryX=0.5;entryY=0;" value="«use» 调用" edge="1" source="k_ctrl" target="k_svc_mer">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="d2" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.3;exitY=1;entryX=0.5;entryY=0;" value="" edge="1" source="k_ctrl" target="k_svc_usr">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="d3" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1" source="k_ctrl" target="k_svc_cmp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="d4" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.75;exitY=1;entryX=0.25;entryY=0;" value="" edge="1" source="k_ctrl" target="k_svc_rp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="d5" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1" source="k_ctrl_as" target="k_svc_as">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="d6" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=4 3;endArrow=open;endSize=8;strokeColor=#5B6B7F;strokeWidth=1.3;fontSize=10;fontColor=#6B7280;exitX=0.72;exitY=1;entryX=0.4;entryY=0;" value="" edge="1" source="k_ctrl_rp" target="k_svc_rp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="note1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#555555;" value="注：各 *Service 接口由对应 *ServiceImpl 实现（Spring @Service）；ServiceImpl 依赖 *Mapper 读写实体表；" vertex="1">
+          <mxGeometry height="22" width="1340" x="30" y="520" as="geometry" />
+        </mxCell>
+        <mxCell id="note2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#555555;" value="ReportServiceImpl 跨表聚合 sys_user、merchant、orders、order_item、after_sale、complaint 生成总览与平台报表。" vertex="1">
+          <mxGeometry height="22" width="1340" x="30" y="544" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;Merchant&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;商家信息&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="20" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c1" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c2" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-userId : Long（所属用户）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c3" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-merchantName : String（商家名称）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c4" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-licenseNo : String（营业执照号）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c5" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-auditStatus : Integer（审核状态）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c6" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-auditRemark : String（审核意见）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c7" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-auditTime : DateTime（审核时间）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_mer_c8" parent="k_mer" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-status : Integer（账号状态）" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;SysUser&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;系统用户&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="500" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c1" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c2" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-username : String（登录账号）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c3" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-realName : String（真实姓名）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c4" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-phone : String（手机号）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c5" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-role : String（角色）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c6" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-status : Integer（账号状态）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c7" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-merchantId : Long（关联商家）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_sys_c8" parent="k_sys" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-password : String（加密密码）" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;Complaint&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;投诉记录&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="980" y="610" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c1" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c2" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-complaintNo : String（投诉单号）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c3" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-userId : Long（投诉人）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c4" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-merchantId : Long（被投诉商家）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c5" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-orderId : Long（关联订单）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c6" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-type : Integer（投诉类型）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c7" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-status : Integer（处理状态）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_cmp_c8" parent="k_cmp" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-handleRemark : String（处理意见）" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;AuditRecord&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;审核/操作留痕记录&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="20" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c1" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c2" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-bizType : String（业务类型）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c3" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-bizId : Long（业务主键）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c4" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-auditorId : Long（操作人）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c5" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-action : String（操作动作）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c6" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-beforeStatus : Integer（变更前状态）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c7" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-afterStatus : Integer（变更后状态）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_aud_c8" parent="k_aud" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-remark : String（备注）" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;AfterSale&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;售后申请单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="500" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c1" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c2" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-afterSaleNo : String（售后单号）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c3" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-orderId : Long（关联订单）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c4" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-userId : Long（申请人）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c5" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-merchantId : Long（商家）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c6" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-type : Integer（售后类型）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c7" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-status : Integer（售后状态）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_afs_c8" parent="k_afs" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-handleRemark : String（处理意见）" vertex="1">
+          <mxGeometry y="168" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord" parent="1" style="swimlane;fontStyle=1;align=center;verticalAlign=top;childLayout=stackLayout;horizontal=1;startSize=42;horizontalStack=0;resizeParent=1;resizeParentMax=0;resizeLast=0;collapsible=1;marginBottom=0;whiteSpace=wrap;html=1;fillColor=#E8F1E4;swimlaneFillColor=#FFFFFF;strokeColor=#2F5597;strokeWidth=1.4;fontColor=#102A43;fontSize=13;spacingTop=4;" value="&lt;b&gt;Orders&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:10px;font-weight:normal' color='#4B5563'&gt;订单&lt;/font&gt;" vertex="1">
+          <mxGeometry height="200" width="420" x="980" y="880" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c1" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-id : Long（主键）" vertex="1">
+          <mxGeometry y="42" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c2" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-orderNo : String（订单号）" vertex="1">
+          <mxGeometry y="60" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c3" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-userId : Long（下单用户）" vertex="1">
+          <mxGeometry y="78" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c4" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-merchantId : Long（商家）" vertex="1">
+          <mxGeometry y="96" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c5" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-payAmount : BigDecimal（实付金额）" vertex="1">
+          <mxGeometry y="114" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c6" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-status : Integer（订单状态）" vertex="1">
+          <mxGeometry y="132" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="k_ord_c7" parent="k_ord" style="text;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;spacingLeft=6;spacingRight=4;overflow=hidden;rotatable=0;points=[[0,0.5],[1,0.5]];portConstraint=eastwest;whiteSpace=wrap;html=1;fontSize=10.5;fontColor=#1F2937;" value="-createTime : DateTime（下单时间）" vertex="1">
+          <mxGeometry y="150" width="420" height="18" as="geometry" />
+        </mxCell>
+        <mxCell id="a_ms" parent="1" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#374151;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1" source="k_mer" target="k_sys">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a_sc" parent="1" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#374151;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1" source="k_sys" target="k_cmp">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a_co" parent="1" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#374151;strokeWidth=1.4;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" value="" edge="1" source="k_cmp" target="k_ord">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a_ao" parent="1" style="edgeStyle=none;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#374151;strokeWidth=1.4;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="" edge="1" source="k_afs" target="k_ord">
+          <mxGeometry relative="1" as="geometry"></mxGeometry>
+        </mxCell>
+        <mxCell id="a_cm" parent="1" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=none;endArrow=none;strokeColor=#374151;strokeWidth=1.4;exitX=0.3;exitY=1;entryX=0.5;entryY=1;" value="" edge="1" source="k_cmp" target="k_mer">
+          <mxGeometry relative="1" as="geometry"><Array as="points"><mxPoint x="1106" y="845" /><mxPoint x="230" y="845" /></Array></mxGeometry>
+        </mxCell>
+        <mxCell id="m1" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="446" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="m2" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="476" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="m3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="928" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="m4" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="N" vertex="1">
+          <mxGeometry height="20" width="20" x="956" y="681" as="geometry" />
+        </mxCell>
+        <mxCell id="m5" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="N" vertex="1">
+          <mxGeometry height="20" width="20" x="1200" y="814" as="geometry" />
+        </mxCell>
+        <mxCell id="m6" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="1200" y="852" as="geometry" />
+        </mxCell>
+        <mxCell id="m7" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="N" vertex="1">
+          <mxGeometry height="20" width="20" x="928" y="951" as="geometry" />
+        </mxCell>
+        <mxCell id="m8" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="956" y="951" as="geometry" />
+        </mxCell>
+        <mxCell id="m9" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="N" vertex="1">
+          <mxGeometry height="20" width="20" x="1062" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="m10" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#334155;" value="1" vertex="1">
+          <mxGeometry height="20" width="20" x="238" y="816" as="geometry" />
+        </mxCell>
+        <mxCell id="note3" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;whiteSpace=wrap;fontSize=10;fontColor=#6B7280;" value="投诉针对商家/订单" vertex="1">
+          <mxGeometry height="20" width="200" x="480" y="852" as="geometry" />
+        </mxCell>
+        <mxCell id="note_rel" parent="1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;whiteSpace=wrap;fontSize=11;fontColor=#555555;" value="关联说明：Merchant 1—1 SysUser（商家归属用户）；SysUser 1—N Complaint（用户发起投诉）；Complaint N—1 Orders（投诉针对订单）；Complaint N—1 Merchant（投诉针对商家）；AfterSale N—1 Orders（售后关联订单）。" vertex="1">
+          <mxGeometry height="22" width="1340" x="30" y="1100" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
