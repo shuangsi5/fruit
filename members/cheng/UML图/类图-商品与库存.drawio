@@ -1,0 +1,104 @@
+<mxfile host="Electron" agent="ChengYexuan">
+  <diagram id="类图-商品与库存" name="类图-商品与库存">
+    <mxGraphModel dx="1600" dy="1000" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1500" pageHeight="1080" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="title" parent="1" style="text;html=1;fontSize=16;fontStyle=1;align=center;" value="商品与库存类图（DF-2）" vertex="1">
+          <mxGeometry height="30" width="400" x="550" y="12" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_cat" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="&lt;b&gt;Category&lt;/b&gt;&lt;hr&gt;- id: Long&lt;br&gt;- name: String&lt;br&gt;- parentId: Long&lt;br&gt;- status: Integer" vertex="1">
+          <mxGeometry height="110" width="170" x="30" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_prod" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#E1F5EE;strokeColor=#0F6E56;fontSize=11;" value="&lt;b&gt;Product&lt;/b&gt;&lt;hr&gt;- id: Long&lt;br&gt;- merchantId: Long&lt;br&gt;- categoryId: Long&lt;br&gt;- name: String&lt;br&gt;- price: BigDecimal&lt;br&gt;- shelfLifeDays: Integer&lt;br&gt;- productionDate: LocalDate&lt;br&gt;- status: Integer&lt;hr&gt;+ offShelf()" vertex="1">
+          <mxGeometry height="190" width="200" x="280" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_img" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#DAE8FC;strokeColor=#6C8EBF;fontSize=11;" value="&lt;b&gt;ProductImage&lt;/b&gt;&lt;hr&gt;- id: Long&lt;br&gt;- productId: Long&lt;br&gt;- url: String&lt;br&gt;- isMain: Integer" vertex="1">
+          <mxGeometry height="120" width="170" x="560" y="60" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_inv" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;" value="&lt;b&gt;Inventory&lt;/b&gt;&lt;hr&gt;- id: Long&lt;br&gt;- productId: Long&lt;br&gt;- stock: Integer&lt;br&gt;- lockedStock: Integer&lt;br&gt;- safetyStock: Integer&lt;br&gt;- warningLevel: Integer&lt;br&gt;- version: Integer" vertex="1">
+          <mxGeometry height="160" width="190" x="800" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_log" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FFF2CC;strokeColor=#D6B656;fontSize=11;" value="&lt;b&gt;InventoryLog&lt;/b&gt;&lt;hr&gt;- id: Long&lt;br&gt;- productId: Long&lt;br&gt;- changeType: Integer&lt;br&gt;- quantity: Integer&lt;br&gt;- beforeStock: Integer&lt;br&gt;- afterStock: Integer&lt;br&gt;- refType: String" vertex="1">
+          <mxGeometry height="160" width="190" x="1060" y="50" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_pc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=11;" value="&lt;b&gt;MerchantProductController&lt;/b&gt;&lt;hr&gt;+ products()&lt;br&gt;+ create()&lt;br&gt;+ inventory()&lt;br&gt;+ warnings()" vertex="1">
+          <mxGeometry height="120" width="220" x="40" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_ps" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=11;" value="&lt;b&gt;ProductServiceImpl&lt;/b&gt;&lt;hr&gt;+ create()&lt;br&gt;+ update()&lt;br&gt;+ offShelf()&lt;br&gt;+ expiring()" vertex="1">
+          <mxGeometry height="120" width="190" x="320" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_is" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=11;" value="&lt;b&gt;InventoryServiceImpl&lt;/b&gt;&lt;hr&gt;+ list()&lt;br&gt;+ update()&lt;br&gt;+ warnings()&lt;br&gt;+ ship()" vertex="1">
+          <mxGeometry height="120" width="200" x="580" y="360" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_oc" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#E6F1FB;strokeColor=#185FA5;fontSize=11;" value="&lt;b&gt;MerchantOrderController&lt;/b&gt;&lt;hr&gt;+ ship()" vertex="1">
+          <mxGeometry height="80" width="220" x="860" y="380" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_job" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FCE4D6;strokeColor=#C65911;fontSize=11;" value="&lt;b&gt;InventoryWarningJob&lt;/b&gt;&lt;hr&gt;+ scan()" vertex="1">
+          <mxGeometry height="70" width="200" x="320" y="620" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_eng" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FCE4D6;strokeColor=#C65911;fontSize=11;" value="&lt;b&gt;RuleBasedWarningEngine&lt;/b&gt;&lt;hr&gt;+ evaluate()&lt;br&gt;+ expiringLevel()&lt;br&gt;+ lossLevel()&lt;br&gt;+ stockLevel()" vertex="1">
+          <mxGeometry height="120" width="230" x="580" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="cls_wr" parent="1" style="rounded=0;whiteSpace=wrap;html=1;align=left;verticalAlign=top;spacingLeft=8;spacingTop=4;fillColor=#FCE4D6;strokeColor=#C65911;fontSize=11;" value="&lt;b&gt;WarningResult&lt;/b&gt;&lt;hr&gt;- level: int&lt;br&gt;- warningType: String&lt;br&gt;- remainingDays: int&lt;br&gt;- suggestion: String" vertex="1">
+          <mxGeometry height="120" width="200" x="900" y="600" as="geometry" />
+        </mxCell>
+        <mxCell id="a1" edge="1" parent="1" source="cls_cat" target="cls_prod" style="endArrow=none;html=1;startArrow=diamondThin;startFill=0;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.4;" value="1        0..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a2" edge="1" parent="1" source="cls_prod" target="cls_img" style="endArrow=none;html=1;startArrow=diamondThin;startFill=1;fontSize=11;exitX=1;exitY=0.35;entryX=0;entryY=0.5;" value="1      1..*">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="a3" edge="1" parent="1" source="cls_prod" target="cls_inv" style="endArrow=none;html=1;startArrow=diamondThin;startFill=1;fontSize=11;exitX=1;exitY=0.7;entryX=0;entryY=0.5;edgeStyle=orthogonalEdgeStyle;" value="1    1">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="520" y="250" />
+              <mxPoint x="760" y="250" />
+              <mxPoint x="760" y="130" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="a4" edge="1" parent="1" source="cls_prod" target="cls_log" style="endArrow=none;html=1;fontSize=11;exitX=0.8;exitY=0;entryX=0.2;entryY=0;edgeStyle=orthogonalEdgeStyle;" value="1          0..*">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="440" y="36" />
+              <mxPoint x="1100" y="36" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d1" edge="1" parent="1" source="cls_pc" target="cls_ps" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=1;exitY=0.4;entryX=0;entryY=0.4;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d2" edge="1" parent="1" source="cls_pc" target="cls_is" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=1;exitY=0.75;entryX=0;entryY=0.8;edgeStyle=orthogonalEdgeStyle;" value="依赖">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="450" />
+              <mxPoint x="290" y="456" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="d3" edge="1" parent="1" source="cls_oc" target="cls_is" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=0;exitY=0.5;entryX=1;entryY=0.5;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d4" edge="1" parent="1" source="cls_ps" target="cls_prod" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=0.5;exitY=0;entryX=0.5;entryY=1;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d5" edge="1" parent="1" source="cls_is" target="cls_inv" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=0.7;exitY=0;entryX=0.3;entryY=1;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d6" edge="1" parent="1" source="cls_is" target="cls_eng" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=0.5;exitY=1;entryX=0.4;entryY=0;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d7" edge="1" parent="1" source="cls_job" target="cls_eng" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.6;" value="依赖">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="d8" edge="1" parent="1" source="cls_eng" target="cls_wr" style="endArrow=open;dashed=1;html=1;fontSize=11;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" value="生成">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="note" parent="1" style="shape=note;whiteSpace=wrap;html=1;size=16;fillColor=#FAEEDA;strokeColor=#BA7517;align=left;fontSize=12;" value="实心菱形表示组合：商品删除后，图片和库存不再单独存在。空心菱形表示分类可以独立于某一件商品存在。&#xa;库存与流水是普通关联。虚线箭头表示依赖。预警引擎不依赖控制器，只被库存服务和定时任务调用。" vertex="1">
+          <mxGeometry height="70" width="900" x="40" y="820" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
