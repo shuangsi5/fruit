@@ -168,12 +168,10 @@ public class CartServiceImpl implements CartService {
 
     @Override
     public void delete(Long userId, Long cartId) {
-        Cart cart = cartMapper.selectById(cartId);
-        if (cart == null || !cart.getUserId().equals(userId)) {
+        int rows = cartMapper.deletePhysical(cartId, userId);
+        if (rows == 0) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
-        cart.setDeleted(1);
-        cartMapper.updateById(cart);
     }
 
     /** 取主图 */

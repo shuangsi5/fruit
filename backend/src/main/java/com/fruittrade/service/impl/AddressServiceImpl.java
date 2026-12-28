@@ -75,8 +75,7 @@ public class AddressServiceImpl implements AddressService {
         if (address == null || !address.getUserId().equals(userId)) {
             throw new BusinessException(ErrorCode.FORBIDDEN);
         }
-        address.setDeleted(1);
-        addressMapper.updateById(address);
+        addressMapper.deleteById(id);
     }
 
     private AddressVO toVO(Address a) {
