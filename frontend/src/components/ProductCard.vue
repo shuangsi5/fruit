@@ -1,7 +1,7 @@
 <template>
   <router-link :to="'/product/' + product.id" class="product-card">
     <div class="card-img">
-      <img :src="imageUrl" :alt="product.name" />
+      <img :src="imageUrl" :alt="product.name" @error="onImageError" />
       <span v-if="isFlashSale" class="img-tag flash">临期特卖 {{ discountPercent }}折</span>
       <span v-else-if="isLowStock" class="img-tag warning">库存紧张</span>
       <span v-else-if="isExpiring" class="img-tag danger">临期</span>
@@ -31,12 +31,14 @@ const props = defineProps({
   product: { type: Object, required: true }
 })
 
-const imageUrl = computed(() => {
-  const img = props.product.mainImage
-  if (!img) return ''
-  if (img.startsWith('http')) return img
-  return img
-})
+const FALLBACK_IMAGE = '/img/fruits/orange.jpg'
+
+const imageUrl = computed(() => props.product.mainImage || FALLBACK_IMAGE)
+
+const onImageError = (event) => {
+  if (event.target.src.endsWith(FALLBACK_IMAGE)) return
+  event.target.src = FALLBACK_IMAGE
+}
 
 const isLowStock = computed(() => props.product.stock !== undefined && props.product.stock > 0 && props.product.stock < 10)
 const isExpiring = computed(() => props.product.remainingDays !== undefined && props.product.remainingDays >= 0 && props.product.remainingDays <= 3)

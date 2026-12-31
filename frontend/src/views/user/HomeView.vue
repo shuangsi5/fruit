@@ -22,11 +22,12 @@
         <router-link
           v-for="c in categories"
           :key="c.id"
-          :to="'/category?id=' + c.id"
+          :to="{ path: '/category', query: { id: c.id } }"
           class="category-item"
         >
-          <span class="category-icon">{{ (c.name || '果').slice(0, 1) }}</span>
-          <span>{{ c.name }}</span>
+          <span class="category-icon">{{ c.icon || (c.name || '果').slice(0, 1) }}</span>
+          <span class="category-name">{{ c.name }}</span>
+          <span class="category-count">{{ categoryCounts[c.id] ?? 0 }} 款</span>
         </router-link>
       </div>
       <EmptyState v-else text="暂无分类数据" />
@@ -67,7 +68,7 @@
     <section class="section">
       <div class="section-head">
         <h2 class="section-title">为您推荐</h2>
-        <span class="recommend-hint">基于您的偏好智能推荐</span>
+        <span class="recommend-hint">{{ user.isLoggedIn ? '基于您的偏好智能推荐' : '热门好果推荐' }}</span>
       </div>
       <div class="product-grid" v-if="recommendList.length">
         <ProductCard v-for="p in recommendList" :key="p.productId || p.id" :product="normalizeProduct(p)" />
@@ -93,12 +94,15 @@
 import { ref, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
 import { getCategories, getProducts, getRecommendations, getRepurchaseReminders } from '../../api/user'
+import { useUserStore } from '../../store'
 import ProductCard from '../../components/ProductCard.vue'
 import EmptyState from '../../components/EmptyState.vue'
 
 const router = useRouter()
+const user = useUserStore()
 const keyword = ref('')
 const categories = ref([])
+const categoryCounts = ref({})
 const recommendList = ref([])
 const hotProducts = ref([])
 const repurchaseList = ref([])
@@ -132,6 +136,15 @@ async function loadData() {
   try {
     const cats = await getCategories({ parentId: 0 })
     categories.value = Array.isArray(cats) ? cats : cats.list || []
+    const pairs = await Promise.all(categories.value.map(async (c) => {
+      try {
+        const res = await getProducts({ categoryId: c.id, pageNum: 1, pageSize: 1 })
+        return [c.id, res.total || 0]
+      } catch (e) {
+        return [c.id, 0]
+      }
+    }))
+    categoryCounts.value = Object.fromEntries(pairs)
   } catch (e) {
     categories.value = []
   }
@@ -142,8 +155,14 @@ async function loadData() {
     hotProducts.value = []
   }
   try {
-    const rec = await getRecommendations({ scene: 'HOME', limit: 10 })
-    recommendList.value = Array.isArray(rec) ? rec : rec.list || []
+    if (user.isLoggedIn) {
+      const rec = await getRecommendations({ scene: 'HOME', limit: 10 })
+      const list = Array.isArray(rec) ? rec : rec.list || []
+      recommendList.value = list.length ? list : (await getProducts({ sortBy: 'sales', pageNum: 1, pageSize: 10 })).list || []
+    } else {
+      const res = await getProducts({ sortBy: 'sales', pageNum: 1, pageSize: 10 })
+      recommendList.value = res.list || []
+    }
   } catch (e) {
     recommendList.value = []
   }
@@ -242,8 +261,16 @@ onMounted(loadData)
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 20px;
+  font-size: 24px;
   font-weight: 700;
+}
+.category-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+.category-count {
+  font-size: 12px;
+  color: var(--text-light);
 }
 .product-grid {
   display: grid;

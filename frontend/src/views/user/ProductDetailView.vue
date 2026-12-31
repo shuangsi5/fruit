@@ -8,7 +8,7 @@
 
     <div class="card detail-card">
       <div class="detail-gallery">
-        <img :src="mainImage" :alt="product.name" />
+        <img :src="mainImage" :alt="product.name" @error="onImageError" />
       </div>
       <div class="detail-info">
         <h1 class="detail-name">{{ product.name }}</h1>
@@ -101,7 +101,16 @@ const product = ref({})
 const related = ref([])
 const quantity = ref(1)
 
-const mainImage = computed(() => product.value.mainImage || '')
+const FALLBACK_IMAGE = '/img/fruits/orange.jpg'
+const mainImage = computed(() => {
+  const images = product.value.images || []
+  const primary = images.find((img) => img.isMain === 1)
+  return product.value.mainImage || primary?.url || images[0]?.url || FALLBACK_IMAGE
+})
+const onImageError = (event) => {
+  if (event.target.src.endsWith(FALLBACK_IMAGE)) return
+  event.target.src = FALLBACK_IMAGE
+}
 const displayPrice = computed(() => product.value.flashSalePrice != null ? product.value.flashSalePrice : product.value.price)
 const discountPercent = computed(() => {
   if (product.value.flashSalePrice == null || !product.value.price) return 0

@@ -34,7 +34,10 @@
               <td>
                 <div class="product-cell">
                   <img :src="p.mainImage" :alt="p.name" />
-                  <span>{{ p.name }}</span>
+                  <div>
+                    <div>{{ p.name }}</div>
+                    <div class="product-cat">{{ categoryName(p.categoryId) }}</div>
+                  </div>
                 </div>
               </td>
               <td class="price">{{ formatMoney(p.price) }}</td>
@@ -78,8 +81,10 @@
               <input v-model="form.name" class="form-control" placeholder="如：赣南脐橙" />
             </div>
             <div class="form-group">
-              <label class="form-label">分类 ID *</label>
-              <input v-model.number="form.categoryId" type="number" class="form-control" placeholder="分类ID" />
+              <label class="form-label">商品分类 *</label>
+              <select v-model.number="form.categoryId" class="form-control">
+                <option v-for="c in categories" :key="c.id" :value="c.id">{{ c.icon || '' }} {{ c.name }}</option>
+              </select>
             </div>
           </div>
           <div class="form-row">
@@ -157,6 +162,7 @@
 <script setup>
 import { ref, reactive, onMounted } from 'vue'
 import { getMerchantProducts, createProduct, updateProduct, offShelfProduct } from '../../api/merchant'
+import { getCategories } from '../../api/user'
 import { formatMoney, formatDateTime, today } from '../../utils/format'
 import { notifySuccess, notifyError } from '../../utils/request'
 import EmptyState from '../../components/EmptyState.vue'
@@ -166,13 +172,14 @@ import ConfirmDialog from '../../components/ConfirmDialog.vue'
 const filters = reactive({ status: '', keyword: '' })
 const pagination = reactive({ pageNum: 1, pageSize: 10, total: 0, pages: 1 })
 const products = ref([])
+const categories = ref([])
 
 const formVisible = ref(false)
 const editingId = ref(null)
 const saving = ref(false)
 const formError = ref('')
 const emptyForm = () => ({
-  name: '', categoryId: 11, price: null, originalPrice: null, unit: '斤', spec: '',
+  name: '', categoryId: 1, price: null, originalPrice: null, unit: '斤', spec: '',
   origin: '', shelfLifeDays: 7, productionDate: today(), stock: 0, safetyStock: 10,
   imageUrl: '', description: ''
 })
@@ -278,7 +285,23 @@ async function reShelf(p) {
   }
 }
 
-onMounted(loadProducts)
+function categoryName(id) {
+  return categories.value.find((c) => c.id === id)?.name || '未分类'
+}
+
+async function loadCategories() {
+  try {
+    const cats = await getCategories({ parentId: 0 })
+    categories.value = Array.isArray(cats) ? cats : cats.list || []
+  } catch (e) {
+    categories.value = []
+  }
+}
+
+onMounted(() => {
+  loadCategories()
+  loadProducts()
+})
 </script>
 
 <style scoped>
@@ -293,6 +316,11 @@ onMounted(loadProducts)
   border-radius: 6px;
   background: #f0f7f1;
   object-fit: cover;
+}
+.product-cat {
+  font-size: 12px;
+  color: var(--text-light);
+  margin-top: 2px;
 }
 .form-dialog {
   width: 100%;
